@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api, apiUrl, assetUrl } from '../services/api.js';
+import { BRAND_LOGO_CONFIG } from '../services/brandLogoUrls.js';
 
 const CATEGORY_OPTIONS = [
   { id: 'popular', label: 'Popular & Multi-Brand' },
@@ -413,10 +414,11 @@ export default function AdminDashboard() {
   const handleIssueVoucher = (e) => {
     e.preventDefault();
     const brandObj = giftCards.find(g => g.id === voucherBrand) || { name: 'Amazon Pay' };
+    const logoPath = BRAND_LOGO_CONFIG[voucherBrand]?.urls?.[0] || `/logos/${voucherBrand}.svg`;
     addGiftCardOrder({
       brandId: voucherBrand,
       brandName: brandObj.name,
-      brandLogo: `/logos/${voucherBrand}.svg`,
+      brandLogo: logoPath,
       amount: parseInt(voucherAmount, 10),
       paidAmount: Math.round(parseInt(voucherAmount, 10) * 0.98),
       discountPercent: 2.0,

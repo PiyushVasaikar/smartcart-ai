@@ -889,11 +889,13 @@ function SuccessPanel({ purchase, brand, onDone }) {
     });
   };
 
-  // Save to localStorage
+  // Save to localStorage (guarded for sandboxed/srcdoc iframes)
   useEffect(() => {
-    const prev = JSON.parse(localStorage.getItem('smartcart_vouchers') || '[]');
-    prev.unshift({ ...purchase, brandId: brand.id, id: Date.now() });
-    localStorage.setItem('smartcart_vouchers', JSON.stringify(prev.slice(0, 50)));
+    try {
+      const prev = JSON.parse(localStorage.getItem('smartcart_vouchers') || '[]');
+      prev.unshift({ ...purchase, brandId: brand.id, id: Date.now() });
+      localStorage.setItem('smartcart_vouchers', JSON.stringify(prev.slice(0, 50)));
+    } catch {}
   }, []);
 
   return (
@@ -954,7 +956,9 @@ function SuccessPanel({ purchase, brand, onDone }) {
           fontSize: 11, color: '#64748b'
         }}>
           <div style={{ fontWeight: 700, color: '#1e293b', marginBottom: 2 }}>Amount</div>
-          ₹{purchase.amount.toLocaleString('en-IN')}
+          {brand.currencySymbol
+            ? `${purchase.amount.toLocaleString('en-IN')} ${brand.currencySymbol}`
+            : `₹${purchase.amount.toLocaleString('en-IN')}`}
         </div>
         <div style={{
           background: '#f8fafc', borderRadius: 8, padding: '8px',
