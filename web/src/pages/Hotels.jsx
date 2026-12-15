@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { assetUrl } from '../services/api.js';
 
 const DESTINATIONS = [
   { name: 'Goa', type: 'BEACH', emoji: '🏖️' },
@@ -15,11 +16,11 @@ const DESTINATIONS = [
 ];
 
 const BOOKING_SITES = [
-  { name: 'MakeMyTrip', color: '#E8334A', letter: 'M' },
-  { name: 'Booking.com', color: '#003580', letter: 'B' },
-  { name: 'Goibibo', color: '#E8334A', letter: 'G' },
-  { name: 'Agoda', color: '#5392F9', letter: 'A' },
-  { name: 'Cleartrip', color: '#FF6B35', letter: 'C' },
+  { name: 'MakeMyTrip', logo: '/logos/makemytrip.svg', color: '#E8334A', letter: 'M', getUrl: c => `https://www.makemytrip.com/hotels/hotel-listing/?city=${encodeURIComponent(c)}` },
+  { name: 'Booking.com', color: '#003580', letter: 'B', getUrl: c => `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(c)}` },
+  { name: 'Goibibo', color: '#E8334A', letter: 'G', getUrl: c => `https://www.goibibo.com/hotels/find-hotels-in-${encodeURIComponent(c.toLowerCase())}/` },
+  { name: 'Agoda', color: '#5392F9', letter: 'A', getUrl: c => `https://www.agoda.com/search?city=${encodeURIComponent(c)}` },
+  { name: 'Cleartrip', color: '#FF6B35', letter: 'C', getUrl: c => `https://www.cleartrip.com/hotels/results?city=${encodeURIComponent(c)}` },
 ];
 
 function seededInt(seed, min, max) {
@@ -58,12 +59,21 @@ function HotelResults({ city, checkIn, checkOut, rooms }) {
               borderRadius: 10, padding: '10px 14px', marginBottom: 8,
               display: 'flex', alignItems: 'center', gap: 12,
             }}>
-              <div style={{
-                width: 30, height: 30, borderRadius: 8,
-                background: r.color, color: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontWeight: 800, fontSize: 13, flexShrink: 0,
-              }}>{r.letter}</div>
+              {r.logo ? (
+                <div style={{
+                  width: 34, height: 30, borderRadius: 8, background: '#fff', border: '1px solid #e2e8f0',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 3, flexShrink: 0,
+                }}>
+                  <img src={assetUrl(r.logo)} alt={r.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                </div>
+              ) : (
+                <div style={{
+                  width: 30, height: 30, borderRadius: 8,
+                  background: r.color, color: '#fff',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontWeight: 800, fontSize: 13, flexShrink: 0,
+                }}>{r.letter}</div>
+              )}
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>{r.name}</div>
                 {r.isBest && <div style={{ fontSize: 10, color: '#16a34a', fontWeight: 700 }}>★ Best price</div>}
@@ -72,7 +82,7 @@ function HotelResults({ city, checkIn, checkOut, rooms }) {
               <div style={{ fontSize: 16, fontWeight: 800, color: r.isBest ? '#15803d' : '#0f172a' }}>
                 ₹{r.price.toLocaleString('en-IN')}
               </div>
-              <a href={`https://www.google.com/travel/hotels/search?q=hotels+in+${city}`}
+              <a href={r.getUrl ? r.getUrl(city) : `https://www.google.com/travel/hotels/search?q=hotels+in+${encodeURIComponent(city)}`}
                 target="_blank" rel="noopener noreferrer"
                 style={{
                   background: r.isBest ? '#16a34a' : '#4f46e5', color: '#fff',

@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { assetUrl } from '../services/api.js';
 
 const CATEGORIES = [
   { name: 'Fresh Vegetables', emoji: '🥦', count: 120 },
@@ -39,11 +40,11 @@ const CATEGORIES = [
 ];
 
 const STORES = [
-  { name: 'Blinkit', emoji: '⚡', color: '#F7D000', text: '#1a1a1a' },
-  { name: 'Zepto', emoji: '🟣', color: '#8B29C9', text: '#fff' },
-  { name: 'BigBasket', emoji: '🟢', color: '#84C225', text: '#fff' },
-  { name: 'Swiggy Instamart', emoji: '🟠', color: '#FC8019', text: '#fff' },
-  { name: 'JioMart', emoji: '🔵', color: '#0066FF', text: '#fff' },
+  { name: 'Blinkit', logo: '/logos/blinkit.svg', color: '#F7D000', text: '#1a1a1a', getUrl: q => `https://blinkit.com/s/?q=${encodeURIComponent(q)}` },
+  { name: 'Zepto', logo: '/logos/zepto.svg', color: '#8B29C9', text: '#fff', getUrl: q => `https://www.zeptonow.com/search?query=${encodeURIComponent(q)}` },
+  { name: 'BigBasket', logo: '/logos/bigbasket.svg', color: '#84C225', text: '#fff', getUrl: q => `https://www.bigbasket.com/ps/?q=${encodeURIComponent(q)}` },
+  { name: 'Swiggy Instamart', logo: '/logos/swiggy.png', color: '#FC8019', text: '#fff', getUrl: q => `https://www.swiggy.com/instamart/search?query=${encodeURIComponent(q)}` },
+  { name: 'JioMart', logo: '/logos/jiomart.png', color: '#0066FF', text: '#fff', getUrl: q => `https://www.jiomart.com/search/${encodeURIComponent(q)}` },
 ];
 
 function SearchResults({ query }) {
@@ -70,11 +71,12 @@ function SearchResults({ query }) {
               <div key={store.name} style={{
                 background: i === item.prices.indexOf(Math.min(...item.prices)) ? '#f0fdf4' : '#f8fafc',
                 border: `1px solid ${i === item.prices.indexOf(Math.min(...item.prices)) ? '#4ade80' : '#e2e8f0'}`,
-                borderRadius: 8, padding: '8px 12px', flex: 1, minWidth: 100,
-                textAlign: 'center',
+                borderRadius: 8, padding: '8px 10px', flex: 1, minWidth: 105,
+                textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
               }}>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#374151', marginBottom: 4 }}>
-                  {store.emoji} {store.name}
+                <img src={assetUrl(store.logo)} alt={store.name} style={{ height: 20, width: 'auto', objectFit: 'contain' }} />
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#374151' }}>
+                  {store.name}
                 </div>
                 <div style={{
                   fontSize: 15, fontWeight: 800,
@@ -83,10 +85,18 @@ function SearchResults({ query }) {
                   ₹{item.prices[i]}
                 </div>
                 {i === item.prices.indexOf(Math.min(...item.prices)) && (
-                  <div style={{ fontSize: 9, color: '#16a34a', fontWeight: 800, marginTop: 2 }}>
+                  <div style={{ fontSize: 9, color: '#16a34a', fontWeight: 800 }}>
                     ✓ CHEAPEST
                   </div>
                 )}
+                <a
+                  href={store.getUrl(query)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: 10, fontWeight: 700, color: '#4f46e5', textDecoration: 'none', marginTop: 2 }}
+                >
+                  Open Store →
+                </a>
               </div>
             ))}
           </div>
@@ -185,13 +195,20 @@ export default function Grocery() {
           <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap', alignItems: 'center' }}>
             <span style={{ fontSize: 11, color: '#64748b' }}>Compares across:</span>
             {STORES.map(s => (
-              <span key={s.name} style={{
-                background: s.color, color: s.text,
-                borderRadius: 20, padding: '4px 12px',
-                fontSize: 11, fontWeight: 700,
-              }}>
-                {s.name}
-              </span>
+              <a
+                key={s.name}
+                href={s.getUrl(query || searchInput || 'milk')}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: '#fff', color: '#0f172a', border: '1px solid #e2e8f0',
+                  borderRadius: 20, padding: '4px 12px', textDecoration: 'none',
+                  fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6,
+                }}
+              >
+                <img src={assetUrl(s.logo)} alt={s.name} style={{ height: 14, width: 'auto', objectFit: 'contain' }} />
+                <span>{s.name}</span>
+              </a>
             ))}
           </div>
         </div>

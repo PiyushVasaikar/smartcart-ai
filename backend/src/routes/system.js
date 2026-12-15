@@ -50,7 +50,7 @@ router.get('/stats', async (req, res, next) => {
       prisma.priceObservation.findMany({
         orderBy: { checkedAt: 'desc' },
         take: 5,
-        include: { product: { select: { title: true, store: true } } }
+        include: { product: { select: { id: true, title: true, store: true, imageUrl: true, url: true } } }
       })
     ]);
 

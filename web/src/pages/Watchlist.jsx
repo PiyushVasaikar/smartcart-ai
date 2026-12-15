@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { api } from '../services/api.js';
+import { api, assetUrl } from '../services/api.js';
 import { formatMoney, formatRelative } from '../services/utils.js';
 import { LoadingState, EmptyState, ErrorBanner } from '../components/ui/Shared.jsx';
 import PriceHistoryChart from '../components/charts/PriceHistoryChart.jsx';
@@ -89,11 +89,35 @@ export default function Watchlist() {
                   style={{ cursor: 'pointer', background: selected?.id === item.id ? '#f8f9ff' : 'transparent' }}
                   onClick={() => loadHistory(item)}
                 >
-                  <td style={{ maxWidth: 220 }}>
-                    <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {item.product?.title}
+                  <td style={{ maxWidth: 260 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      {item.product?.imageUrl && (
+                        <img
+                          src={assetUrl(item.product.imageUrl)}
+                          alt={item.product?.title}
+                          style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 6, background: '#fff', border: '1px solid #e2e8f0', padding: 2, flexShrink: 0 }}
+                        />
+                      )}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {item.product?.title}
+                        </div>
+                        <div style={{ fontSize: 11, color: '#64748b', display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span>{item.product?.store}</span>
+                          {item.product?.url && (
+                            <a
+                              href={item.product.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={e => e.stopPropagation()}
+                              style={{ color: '#4f46e5', fontWeight: 700, textDecoration: 'none' }}
+                            >
+                              Visit →
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <div style={{ fontSize: 11, color: '#64748b' }}>{item.product?.store}</div>
                   </td>
                   <td style={{ fontWeight: 700 }}>{formatMoney(currentPrice)}</td>
                   <td>

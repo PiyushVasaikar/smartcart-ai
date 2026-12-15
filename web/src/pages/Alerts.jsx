@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { api } from '../services/api.js';
+import { api, assetUrl } from '../services/api.js';
 import { formatMoney, formatDateTime } from '../services/utils.js';
 import { LoadingState, EmptyState, ErrorBanner } from '../components/ui/Shared.jsx';
 import { useToast } from '../hooks/useToast.jsx';
@@ -89,12 +89,29 @@ export default function Alerts() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+                  {alert.watchlistItem?.product?.imageUrl && (
+                    <img
+                      src={assetUrl(alert.watchlistItem.product.imageUrl)}
+                      alt={alert.watchlistItem?.product?.title}
+                      style={{ width: 44, height: 44, objectFit: 'contain', borderRadius: 8, background: '#fff', border: '1px solid #e2e8f0', padding: 3, flexShrink: 0 }}
+                    />
+                  )}
                   <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                       <span style={{ fontSize: 18 }}>{ALERT_ICONS[alert.type] || '📢'}</span>
                       <strong style={{ fontSize: 13 }}>
                         {alert.watchlistItem?.product?.title?.slice(0, 60)}
                       </strong>
+                      {alert.watchlistItem?.product?.url && (
+                        <a
+                          href={alert.watchlistItem.product.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ fontSize: 11, fontWeight: 700, color: '#4f46e5', textDecoration: 'none' }}
+                        >
+                          Open Store →
+                        </a>
+                      )}
                       {!alert.isRead && (
                         <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4f46e5', display: 'inline-block' }} />
                       )}

@@ -60,7 +60,7 @@ export async function getAlerts({ limit = 20, unreadOnly = false } = {}) {
     where: unreadOnly ? { isRead: false } : {},
     include: {
       watchlistItem: {
-        include: { product: { select: { id: true, title: true, store: true } } }
+        include: { product: { select: { id: true, title: true, store: true, imageUrl: true, url: true } } }
       }
     },
     orderBy: { triggeredAt: 'desc' },

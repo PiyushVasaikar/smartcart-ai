@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { api } from '../services/api.js';
+import { api, assetUrl } from '../services/api.js';
 import { formatMoney } from '../services/utils.js';
 import { LoadingState, ErrorBanner, AuthMeter } from '../components/ui/Shared.jsx';
 import PriceHistoryChart from '../components/charts/PriceHistoryChart.jsx';
@@ -108,17 +108,40 @@ export default function Compare() {
             ].map(({ side, history, label }) => (
               <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div className="card" style={{ border: result.betterValueId === side.id ? '2px solid #10b981' : '1px solid #e2e8f0' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                    <span style={{ background: '#e0e7ff', color: '#4f46e5', fontWeight: 700, padding: '2px 8px', borderRadius: 6, fontSize: 12 }}>
-                      Product {label}
-                    </span>
-                    {result.betterValueId === side.id && (
-                      <span className="badge badge-genuine">Better Value</span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ background: '#e0e7ff', color: '#4f46e5', fontWeight: 700, padding: '2px 8px', borderRadius: 6, fontSize: 12 }}>
+                        Product {label}
+                      </span>
+                      {result.betterValueId === side.id && (
+                        <span className="badge badge-genuine">Better Value</span>
+                      )}
+                    </div>
+                    {side.url && (
+                      <a
+                        href={side.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ fontSize: 11.5, fontWeight: 700, color: '#4f46e5', textDecoration: 'none' }}
+                      >
+                        Open on {side.store || 'Store'} →
+                      </a>
                     )}
                   </div>
-                  <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>{side.title}</h3>
-                  <div style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 12 }}>
-                    {formatMoney(side.currentPrice)}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    {side.imageUrl && (
+                      <img
+                        src={assetUrl(side.imageUrl)}
+                        alt={side.title}
+                        style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 8, background: '#f8fafc', border: '1px solid #e2e8f0', padding: 4, flexShrink: 0 }}
+                      />
+                    )}
+                    <div>
+                      <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 4 }}>{side.title}</h3>
+                      <div style={{ fontSize: 22, fontWeight: 800, color: '#0f172a' }}>
+                        {formatMoney(side.currentPrice)}
+                      </div>
+                    </div>
                   </div>
 
                   <AuthMeter score={side.authenticity.score} label={side.authenticity.label} />

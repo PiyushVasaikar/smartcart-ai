@@ -21,7 +21,7 @@ const sampleProducts = [
     category: 'Electronics',
     brand: 'Sony',
     modelNumber: 'WH-1000XM5',
-    imageUrl: 'https://m.media-amazon.com/images/I/61+ElTtcjEL._SL1500_.jpg',
+    imageUrl: '/products/hp-swh5.jpg',
     currencyCode: 'INR',
     observations: [
       { price: 29990, listPrice: 34990, daysAgo: 60, source: 'sample' },
@@ -43,7 +43,7 @@ const sampleProducts = [
     category: 'Smartphones',
     brand: 'Apple',
     modelNumber: 'iPhone 15',
-    imageUrl: 'https://m.media-amazon.com/images/I/71657TiFeHL._SL1500_.jpg',
+    imageUrl: '/products/sm-ip15.jpg',
     currencyCode: 'INR',
     observations: [
       { price: 65499, listPrice: 79900, daysAgo: 60, source: 'sample' },
@@ -64,7 +64,7 @@ const sampleProducts = [
     category: 'Smartphones',
     brand: 'OnePlus',
     modelNumber: 'Nord CE 3 Lite 5G',
-    imageUrl: 'https://m.media-amazon.com/images/I/61QRgOgBx0L._SL1500_.jpg',
+    imageUrl: '/products/sm-nord.jpg',
     currencyCode: 'INR',
     observations: [
       { price: 19999, listPrice: 20999, daysAgo: 60, source: 'sample' },
@@ -84,7 +84,7 @@ const sampleProducts = [
     category: 'E-Readers',
     brand: 'Amazon',
     modelNumber: 'Kindle Paperwhite 11th Gen',
-    imageUrl: 'https://m.media-amazon.com/images/I/61WfQ8t3WpL._SL1000_.jpg',
+    imageUrl: '/products/e-kindle.jpg',
     currencyCode: 'INR',
     observations: [
       { price: 11999, listPrice: 14999, daysAgo: 90, source: 'sample' },
@@ -107,7 +107,7 @@ async function main() {
     // Upsert product
     const product = await prisma.product.upsert({
       where: { externalId: productData.externalId },
-      update: { title: productData.title, updatedAt: new Date() },
+      update: { title: productData.title, imageUrl: productData.imageUrl, url: productData.url, updatedAt: new Date() },
       create: productData
     });
 

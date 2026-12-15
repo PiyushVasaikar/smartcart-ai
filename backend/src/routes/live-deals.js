@@ -10,61 +10,61 @@ const router = Router();
 // ── Product catalog (realistic Indian market prices) ─────────────────────────
 const CATALOG = [
   // SMARTPHONES
-  { id:'sm-s24u',  cat:'smartphones',  name:'Samsung Galaxy S24 Ultra 256GB',       base:89999,  mrp:134999, store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Samsung+Galaxy+S24+Ultra',    img:'/products/sm-s24u.jpg', hot:true  },
-  { id:'sm-ip15',  cat:'smartphones',  name:'Apple iPhone 15 128GB Black',           base:59999,  mrp:79900,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=iPhone+15+128GB',      img:'/products/sm-ip15.jpg', hot:false },
-  { id:'sm-op12',  cat:'smartphones',  name:'OnePlus 12 256GB Flowy Emerald',        base:59999,  mrp:69999,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=OnePlus+12+256GB',            img:'/products/sm-op12.jpg', hot:false },
-  { id:'sm-px8p',  cat:'smartphones',  name:'Google Pixel 8 Pro 128GB Obsidian',    base:75999,  mrp:106999, store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Pixel+8+Pro',          img:'/products/sm-px8p.jpg', hot:true  },
-  { id:'sm-vx100', cat:'smartphones',  name:'Vivo X100 Pro 5G 256GB',               base:89999,  mrp:109999, store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Vivo+X100+Pro',               img:'/products/sm-vx100.jpg', hot:false },
-  { id:'sm-iq12',  cat:'smartphones',  name:'iQOO 12 5G 256GB Legend',              base:52999,  mrp:64999,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=iQOO+12+5G',          img:'/products/sm-iq12.jpg', hot:false },
-  { id:'sm-rm13',  cat:'smartphones',  name:'Xiaomi Redmi Note 13 Pro+ 256GB',      base:34999,  mrp:44999,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Redmi+Note+13+Pro+Plus',      img:'/products/sm-rm13.jpg', hot:false },
-  { id:'sm-rl12',  cat:'smartphones',  name:'Realme GT 6T 5G 256GB Razor Green',    base:35999,  mrp:42999,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Realme+GT+6T',        img:'/products/sm-rl12.jpg', hot:false },
+  { id:'sm-s24u',  cat:'smartphones',  name:'Samsung Galaxy S24 Ultra 256GB',       base:89999,  mrp:134999, store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Samsung+Galaxy+S24+Ultra',          img:'/products/sm-s24u.jpg', hot:true  },
+  { id:'sm-ip15',  cat:'smartphones',  name:'Apple iPhone 15 128GB Black',           base:59999,  mrp:79900,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=iPhone+15+128GB',            img:'/products/sm-ip15.jpg', hot:false },
+  { id:'sm-op12',  cat:'smartphones',  name:'OnePlus 12 256GB Flowy Emerald',        base:59999,  mrp:69999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=OnePlus+12+256GB',                  img:'/products/sm-op12.jpg', hot:false },
+  { id:'sm-px8p',  cat:'smartphones',  name:'Google Pixel 8 Pro 128GB Obsidian',    base:75999,  mrp:106999, store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Pixel+8+Pro',                img:'/products/sm-px8p.jpg', hot:true  },
+  { id:'sm-vx100', cat:'smartphones',  name:'Vivo X100 Pro 5G 256GB',               base:89999,  mrp:109999, store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Vivo+X100+Pro%3Arelevance',    img:'/products/sm-vx100.jpg', hot:false },
+  { id:'sm-iq12',  cat:'smartphones',  name:'iQOO 12 5G 256GB Legend',              base:52999,  mrp:64999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=iQOO+12+5G',                         img:'/products/sm-iq12.jpg', hot:false },
+  { id:'sm-rm13',  cat:'smartphones',  name:'Xiaomi Redmi Note 13 Pro+ 256GB',      base:34999,  mrp:44999,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Redmi+Note+13+Pro+Plus',     img:'/products/sm-rm13.jpg', hot:false },
+  { id:'sm-rl12',  cat:'smartphones',  name:'Realme GT 6T 5G 256GB Razor Green',    base:35999,  mrp:42999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Realme+GT+6T',                       img:'/products/sm-rl12.jpg', hot:false },
 
   // HEADPHONES
-  { id:'hp-swh5',  cat:'headphones',   name:'Sony WH-1000XM5 Wireless Headphone',   base:19990,  mrp:34990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Sony+WH-1000XM5',             img:'/products/hp-swh5.jpg', hot:true  },
-  { id:'hp-app2',  cat:'headphones',   name:'Apple AirPods Pro 2nd Gen USB-C',      base:19900,  mrp:26900,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=AirPods+Pro+2+USBC',  img:'/products/hp-app2.jpg', hot:false },
-  { id:'hp-bqc',   cat:'headphones',   name:'Bose QuietComfort 45 Wireless',        base:21990,  mrp:35000,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Bose+QuietComfort+45',        img:'/products/hp-bqc.jpg', hot:false },
-  { id:'hp-jbl77', cat:'headphones',   name:'JBL Live 770NC Wireless',              base:7999,   mrp:14999,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=JBL+Live+770NC',      img:'/products/hp-jbl77.jpg', hot:true  },
-  { id:'hp-ne2',   cat:'headphones',   name:'Nothing Ear 2 TWS Earbuds',            base:6999,   mrp:9999,   store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Nothing+Ear+2',               img:'/products/hp-ne2.jpg', hot:false },
-  { id:'hp-boat',  cat:'headphones',   name:'boAt Rockerz 550 BT On-Ear Headphone', base:1299,   mrp:4490,   store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=boAt+Rockerz+550',            img:'/products/hp-boat.jpg', hot:false },
+  { id:'hp-swh5',  cat:'headphones',   name:'Sony WH-1000XM5 Wireless Headphone',   base:19990,  mrp:34990,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Sony+WH-1000XM5',                   img:'/products/hp-swh5.jpg', hot:true  },
+  { id:'hp-app2',  cat:'headphones',   name:'Apple AirPods Pro 2nd Gen USB-C',      base:19900,  mrp:26900,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=AirPods+Pro+2%3Arelevance',    img:'/products/hp-app2.jpg', hot:false },
+  { id:'hp-bqc',   cat:'headphones',   name:'Bose QuietComfort 45 Wireless',        base:21990,  mrp:35000,  store:'Tata CLiQ',        storeUrl:'https://www.tatacliq.com/search/?searchCategory=all&text=Bose+QuietComfort+45', img:'/products/hp-bqc.jpg', hot:false },
+  { id:'hp-jbl77', cat:'headphones',   name:'JBL Live 770NC Wireless',              base:7999,   mrp:14999,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=JBL+Live+770NC',             img:'/products/hp-jbl77.jpg', hot:true  },
+  { id:'hp-ne2',   cat:'headphones',   name:'Nothing Ear 2 TWS Earbuds',            base:6999,   mrp:9999,   store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Nothing+Ear+2',              img:'/products/hp-ne2.jpg', hot:false },
+  { id:'hp-boat',  cat:'headphones',   name:'boAt Rockerz 550 BT On-Ear Headphone', base:1299,   mrp:4490,   store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=boAt+Rockerz+550',                   img:'/products/hp-boat.jpg', hot:false },
 
   // LAPTOPS
-  { id:'lp-mba',   cat:'laptops',      name:'Apple MacBook Air M2 8GB 256GB',       base:89990,  mrp:119900, store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=MacBook+Air+M2',              img:'/products/lp-mba.jpg', hot:true  },
-  { id:'lp-dxps',  cat:'laptops',      name:'Dell XPS 15 Core i7 16GB 512GB',       base:134990, mrp:154990, store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Dell+XPS+15',         img:'/products/lp-dxps.jpg', hot:false },
-  { id:'lp-hp15',  cat:'laptops',      name:'HP Pavilion 15 Intel i5 16GB 512GB',   base:54990,  mrp:74990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=HP+Pavilion+15+i5+16GB',     img:'/products/lp-hp15.jpg', hot:false },
-  { id:'lp-rog',   cat:'laptops',      name:'ASUS ROG Strix G15 RTX4060 16GB',      base:94990,  mrp:124990, store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=ASUS+ROG+Strix+G15',         img:'/products/lp-rog.jpg', hot:true  },
-  { id:'lp-len',   cat:'laptops',      name:'Lenovo IdeaPad Slim 5 Ryzen 7 16GB',   base:57990,  mrp:79990,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Lenovo+IdeaPad+Slim+5+Ryzen+7', img:'/products/lp-len.jpg', hot:false },
-  { id:'lp-ace',   cat:'laptops',      name:'Acer Aspire Lite Ryzen 5 8GB 512GB',   base:35990,  mrp:54990,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Acer+Aspire+Lite+Ryzen+5', img:'/products/lp-ace.jpg', hot:false },
+  { id:'lp-mba',   cat:'laptops',      name:'Apple MacBook Air M2 8GB 256GB',       base:89990,  mrp:119900, store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=MacBook+Air+M2',                     img:'/products/lp-mba.jpg', hot:true  },
+  { id:'lp-dxps',  cat:'laptops',      name:'Dell XPS 15 Core i7 16GB 512GB',       base:134990, mrp:154990, store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Dell+XPS+15%3Arelevance',      img:'/products/lp-dxps.jpg', hot:false },
+  { id:'lp-hp15',  cat:'laptops',      name:'HP Pavilion 15 Intel i5 16GB 512GB',   base:54990,  mrp:74990,  store:'Reliance Digital', storeUrl:'https://www.reliancedigital.in/search?q=HP%20Pavilion%2015',   img:'/products/lp-hp15.jpg', hot:false },
+  { id:'lp-rog',   cat:'laptops',      name:'ASUS ROG Strix G15 RTX4060 16GB',      base:94990,  mrp:124990, store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=ASUS+ROG+Strix+G15',                img:'/products/lp-rog.jpg', hot:true  },
+  { id:'lp-len',   cat:'laptops',      name:'Lenovo IdeaPad Slim 5 Ryzen 7 16GB',   base:57990,  mrp:79990,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Lenovo+IdeaPad+Slim+5+Ryzen+7', img:'/products/lp-len.jpg', hot:false },
+  { id:'lp-ace',   cat:'laptops',      name:'Acer Aspire Lite Ryzen 5 8GB 512GB',   base:35990,  mrp:54990,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Acer+Aspire+Lite+Ryzen+5',   img:'/products/lp-ace.jpg', hot:false },
 
   // SMART WATCHES
-  { id:'sw-aw9',   cat:'smartwatches', name:'Apple Watch Series 9 GPS 41mm',        base:41900,  mrp:49900,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Apple+Watch+Series+9',        img:'/products/sw-aw9.jpg', hot:true  },
-  { id:'sw-sgw6',  cat:'smartwatches', name:'Samsung Galaxy Watch 6 Classic 43mm',  base:24999,  mrp:42999,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Samsung+Galaxy+Watch+6+Classic', img:'/products/sw-sgw6.jpg', hot:false },
-  { id:'sw-gtr4',  cat:'smartwatches', name:'Amazfit GTR 4 Smartwatch 46mm',        base:10999,  mrp:21999,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Amazfit+GTR+4',               img:'/products/sw-gtr4.jpg', hot:false },
-  { id:'sw-noi',   cat:'smartwatches', name:'Noise ColorFit Caliber 3 AMOLED',      base:1499,   mrp:4999,   store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Noise+ColorFit+Caliber+3',    img:'/products/sw-noi.jpg', hot:false },
+  { id:'sw-aw9',   cat:'smartwatches', name:'Apple Watch Series 9 GPS 41mm',        base:41900,  mrp:49900,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Apple+Watch+Series+9%3Arelevance', img:'/products/sw-aw9.jpg', hot:true  },
+  { id:'sw-sgw6',  cat:'smartwatches', name:'Samsung Galaxy Watch 6 Classic 43mm',  base:24999,  mrp:42999,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Samsung+Galaxy+Watch+6+Classic', img:'/products/sw-sgw6.jpg', hot:false },
+  { id:'sw-gtr4',  cat:'smartwatches', name:'Amazfit GTR 4 Smartwatch 46mm',        base:10999,  mrp:21999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Amazfit+GTR+4',                      img:'/products/sw-gtr4.jpg', hot:false },
+  { id:'sw-noi',   cat:'smartwatches', name:'Noise ColorFit Caliber 3 AMOLED',      base:1499,   mrp:4999,   store:'Tata CLiQ',        storeUrl:'https://www.tatacliq.com/search/?searchCategory=all&text=Noise+ColorFit+Caliber+3', img:'/products/sw-noi.jpg', hot:false },
 
   // SMART TVs
-  { id:'tv-sg55',  cat:'smart-tvs',    name:'Samsung 55" Crystal 4K UHD Smart TV',  base:42990,  mrp:70000,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Samsung+55+inch+4K+Smart+TV', img:'/products/tv-sg55.jpg', hot:true  },
-  { id:'tv-lg43',  cat:'smart-tvs',    name:'LG 43" 4K Ultra HD Smart TV',          base:29490,  mrp:43990,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=LG+43+inch+4K+Smart+TV', img:'/products/tv-lg43.jpg', hot:false },
-  { id:'tv-son55', cat:'smart-tvs',    name:'Sony BRAVIA 55" 4K Google TV',         base:52990,  mrp:74990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Sony+Bravia+55+4K',           img:'/products/tv-son55.jpg', hot:false },
-  { id:'tv-mi32',  cat:'smart-tvs',    name:'Xiaomi Smart TV 5A 32" HD Ready',      base:11999,  mrp:18999,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Xiaomi+Smart+TV+32',  img:'/products/tv-mi32.jpg', hot:false },
+  { id:'tv-sg55',  cat:'smart-tvs',    name:'Samsung 55" Crystal 4K UHD Smart TV',  base:42990,  mrp:70000,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Samsung+55+inch+4K+Smart+TV',        img:'/products/tv-sg55.jpg', hot:true  },
+  { id:'tv-lg43',  cat:'smart-tvs',    name:'LG 43" 4K Ultra HD Smart TV',          base:29490,  mrp:43990,  store:'Reliance Digital', storeUrl:'https://www.reliancedigital.in/search?q=LG%2043%204K%20Smart%20TV', img:'/products/tv-lg43.jpg', hot:false },
+  { id:'tv-son55', cat:'smart-tvs',    name:'Sony BRAVIA 55" 4K Google TV',         base:52990,  mrp:74990,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Sony+Bravia+55+4K%3Arelevance', img:'/products/tv-son55.jpg', hot:false },
+  { id:'tv-mi32',  cat:'smart-tvs',    name:'Xiaomi Smart TV 5A 32" HD Ready',      base:11999,  mrp:18999,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Xiaomi+Smart+TV+32',         img:'/products/tv-mi32.jpg', hot:false },
 
   // AIR CONDITIONERS
-  { id:'ac-dkn',   cat:'ac',           name:'Daikin 1.5T 5★ Inverter Split AC',     base:41490,  mrp:71900,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Daikin+1.5+ton+Inverter+AC', img:'/products/ac-dkn.jpg', hot:true  },
-  { id:'ac-vol',   cat:'ac',           name:'Voltas 1.5T 3★ Inverter Split AC',     base:32990,  mrp:56000,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Voltas+1.5+ton+AC',  img:'/products/ac-vol.jpg', hot:false },
-  { id:'ac-lg',    cat:'ac',           name:'LG 1 Ton 5★ Inverter Split AC',        base:35990,  mrp:59990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=LG+1+ton+Inverter+Split+AC',  img:'/products/ac-lg.jpg', hot:false },
+  { id:'ac-dkn',   cat:'ac',           name:'Daikin 1.5T 5★ Inverter Split AC',     base:41490,  mrp:71900,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Daikin+1.5+ton+Inverter+AC',         img:'/products/ac-dkn.jpg', hot:true  },
+  { id:'ac-vol',   cat:'ac',           name:'Voltas 1.5T 3★ Inverter Split AC',     base:32990,  mrp:56000,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Voltas+1.5+ton+AC%3Arelevance', img:'/products/ac-vol.jpg', hot:false },
+  { id:'ac-lg',    cat:'ac',           name:'LG 1 Ton 5★ Inverter Split AC',        base:35990,  mrp:59990,  store:'Reliance Digital', storeUrl:'https://www.reliancedigital.in/search?q=LG%201%20Ton%20Split%20AC', img:'/products/ac-lg.jpg', hot:false },
 
   // GAMING
-  { id:'gm-ps5',   cat:'gaming',       name:'Sony PlayStation 5 Disc Edition',      base:49990,  mrp:54990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=PlayStation+5',               img:'/products/gm-ps5.png', hot:true  },
-  { id:'gm-xbox',  cat:'gaming',       name:'Xbox Series X 1TB Console',            base:49990,  mrp:54990,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Xbox+Series+X',       img:'/products/gm-xbox.png', hot:false },
-  { id:'gm-rog',   cat:'gaming',       name:'ASUS ROG Ally Gaming Handheld',        base:59990,  mrp:74990,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=ASUS+ROG+Ally',               img:'/products/gm-rog.png', hot:false },
+  { id:'gm-ps5',   cat:'gaming',       name:'Sony PlayStation 5 Disc Edition',      base:49990,  mrp:54990,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=PlayStation+5',                      img:'/products/gm-ps5.png', hot:true  },
+  { id:'gm-xbox',  cat:'gaming',       name:'Xbox Series X 1TB Console',            base:49990,  mrp:54990,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Xbox+Series+X',              img:'/products/gm-xbox.png', hot:false },
+  { id:'gm-rog',   cat:'gaming',       name:'ASUS ROG Ally Gaming Handheld',        base:59990,  mrp:74990,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=ASUS+ROG+Ally%3Arelevance',    img:'/products/gm-rog.png', hot:false },
 
   // CAMERAS
-  { id:'cam-canon', cat:'cameras',     name:'Canon EOS R50 Mirrorless 18-45mm Kit', base:63990,  mrp:79995,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Canon+EOS+R50',               img:'/products/cam-canon.jpg', hot:true  },
-  { id:'cam-sony',  cat:'cameras',     name:'Sony Alpha ZV-E10 Mirrorless Camera',  base:54990,  mrp:74990,  store:'Flipkart', storeUrl:'https://www.flipkart.com/search?q=Sony+ZV-E10',         img:'/products/cam-sony.jpg', hot:false },
-  { id:'cam-nikon', cat:'cameras',     name:'Nikon Z30 Mirrorless 16-50mm Kit',     base:58990,  mrp:79995,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Nikon+Z30',                   img:'/products/cam-nikon.jpg', hot:false },
+  { id:'cam-canon', cat:'cameras',     name:'Canon EOS R50 Mirrorless 18-45mm Kit', base:63990,  mrp:79995,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Canon+EOS+R50',                      img:'/products/cam-canon.jpg', hot:true  },
+  { id:'cam-sony',  cat:'cameras',     name:'Sony Alpha ZV-E10 Mirrorless Camera',  base:54990,  mrp:74990,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Sony+ZV-E10',                img:'/products/cam-sony.jpg', hot:false },
+  { id:'cam-nikon', cat:'cameras',     name:'Nikon Z30 Mirrorless 16-50mm Kit',     base:58990,  mrp:79995,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Nikon+Z30%3Arelevance',        img:'/products/cam-nikon.jpg', hot:false },
 
   // KITCHEN
-  { id:'kt-philips',cat:'kitchen',     name:'Philips HD9252 Air Fryer 1400W 6.2L',  base:5995,   mrp:11995,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Philips+Air+Fryer+6.2L',      img:'/products/kt-philips.jpg', hot:true  },
-  { id:'kt-ipot',   cat:'kitchen',     name:'Instant Pot Duo 7-in-1 6L Pressure',   base:8499,   mrp:14999,  store:'Amazon',   storeUrl:'https://www.amazon.in/s?k=Instant+Pot+Duo',             img:'/products/kt-ipot.jpg', hot:false },
+  { id:'kt-philips',cat:'kitchen',     name:'Philips HD9252 Air Fryer 1400W 6.2L',  base:5995,   mrp:11995,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Philips+Air+Fryer+6.2L',             img:'/products/kt-philips.jpg', hot:true  },
+  { id:'kt-ipot',   cat:'kitchen',     name:'Instant Pot Duo 7-in-1 6L Pressure',   base:8499,   mrp:14999,  store:'Tata CLiQ',        storeUrl:'https://www.tatacliq.com/search/?searchCategory=all&text=Instant+Pot+Duo', img:'/products/kt-ipot.jpg', hot:false },
 ];
 
 // Section metadata (theme + label per category)

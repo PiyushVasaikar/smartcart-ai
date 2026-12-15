@@ -179,22 +179,32 @@ export default function Products() {
                   key={p.id}
                   onClick={() => loadProduct(p)}
                   style={{
-                    padding: '12px 14px',
+                    padding: '10px 12px',
                     background: selected?.id === p.id ? '#e0e7ff' : '#fff',
                     border: `1px solid ${selected?.id === p.id ? '#6366f1' : '#e2e8f0'}`,
                     borderRadius: 10,
                     cursor: 'pointer',
-                    transition: 'all 0.15s'
+                    transition: 'all 0.15s',
+                    display: 'flex', alignItems: 'center', gap: 10
                   }}
                 >
-                  <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {p.title}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12 }}>
-                    <span style={{ color: '#64748b' }}>{p.store}</span>
-                    <strong style={{ color: p.currentPrice ? '#0f172a' : '#94a3b8' }}>
-                      {p.currentPrice ? formatMoney(p.currentPrice) : 'No price'}
-                    </strong>
+                  {p.imageUrl && (
+                    <img
+                      src={assetUrl(p.imageUrl)}
+                      alt={p.title}
+                      style={{ width: 42, height: 42, objectFit: 'contain', borderRadius: 6, background: '#fff', border: '1px solid #e2e8f0', padding: 2, flexShrink: 0 }}
+                    />
+                  )}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {p.title}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12 }}>
+                      <span style={{ color: '#64748b' }}>{p.store}</span>
+                      <strong style={{ color: p.currentPrice ? '#0f172a' : '#94a3b8' }}>
+                        {p.currentPrice ? formatMoney(p.currentPrice) : 'No price'}
+                      </strong>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -217,19 +227,40 @@ export default function Products() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {/* Product Header Card */}
               <div className="card">
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
-                  <div>
-                    <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>{selected.title}</h2>
-                    <div style={{ fontSize: 13, color: '#64748b', marginBottom: 8 }}>
-                      {selected.store} · {selected.category}
-                    </div>
-                    <div style={{ fontSize: 24, fontWeight: 800, color: '#0f172a' }}>
-                      {formatMoney(selected.currentPrice)}
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 1, minWidth: 220 }}>
+                    {selected.imageUrl && (
+                      <img
+                        src={assetUrl(selected.imageUrl)}
+                        alt={selected.title}
+                        style={{ width: 72, height: 72, objectFit: 'contain', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0', padding: 4, flexShrink: 0 }}
+                      />
+                    )}
+                    <div>
+                      <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>{selected.title}</h2>
+                      <div style={{ fontSize: 13, color: '#64748b', marginBottom: 8 }}>
+                        {selected.store} · {selected.category}
+                      </div>
+                      <div style={{ fontSize: 24, fontWeight: 800, color: '#0f172a' }}>
+                        {formatMoney(selected.currentPrice)}
+                      </div>
                     </div>
                   </div>
-                  <button className="btn btn-primary btn-sm" onClick={handleAddToWatchlist}>
-                    🔔 Track
-                  </button>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    {selected.url && (
+                      <a
+                        href={selected.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-secondary btn-sm"
+                      >
+                        Open on {selected.store} →
+                      </a>
+                    )}
+                    <button className="btn btn-primary btn-sm" onClick={handleAddToWatchlist}>
+                      🔔 Track
+                    </button>
+                  </div>
                 </div>
               </div>
 

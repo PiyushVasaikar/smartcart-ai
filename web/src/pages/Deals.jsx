@@ -17,10 +17,15 @@ function pct(p, m) {
 }
 
 const STORE_COLOR = {
-  Amazon:   '#FF9900',
-  Flipkart: '#2874f0',
-  Croma:    '#009640',
+  Amazon:             '#FF9900',
+  Flipkart:           '#2874f0',
+  Croma:              '#009640',
+  'Reliance Digital': '#E41E26',
+  'Tata CLiQ':        '#0f172a',
+  Myntra:             '#FF3F6C',
 };
+
+const STORE_FILTERS = ['All Stores', 'Amazon', 'Flipkart', 'Croma', 'Reliance Digital', 'Tata CLiQ'];
 
 const CATEGORIES = [
   'All', 'Smartphones', 'Headphones', 'Laptops',
@@ -338,6 +343,7 @@ export default function Deals() {
   const [status,      setStatus]      = useState('connecting'); // connecting | live | error
   const [lastUpdate,  setLastUpdate]  = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
+  const [activeStore, setActiveStore] = useState('All Stores');
   const [updateCount, setUpdateCount] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const esRef = useRef(null);
@@ -378,7 +384,9 @@ export default function Deals() {
     const filterCat = activeCategory === 'All' ? null : CAT_FILTER_MAP[activeCategory];
     const built = Object.entries(SECTION_META).map(([catId, meta]) => {
       if (filterCat && catId !== filterCat) return null;
-      const catProducts = allProducts.filter(p => p.category === catId);
+      const catProducts = allProducts.filter(p =>
+        p.category === catId && (activeStore === 'All Stores' || p.store === activeStore)
+      );
       if (!catProducts.length) return null;
       return {
         id:       catId,
@@ -390,7 +398,7 @@ export default function Deals() {
       };
     }).filter(Boolean);
     setSections(built);
-  }, [allProducts, activeCategory]);
+  }, [allProducts, activeCategory, activeStore]);
 
   // SSE connection
   useEffect(() => {
@@ -519,7 +527,7 @@ export default function Deals() {
 
         {/* Category filter pills */}
         <div style={{
-          display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 18,
+          display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 10,
           paddingBottom: 4, scrollbarWidth: 'none',
         }}>
           {CATEGORIES.map(cat => (
@@ -540,6 +548,29 @@ export default function Deals() {
               }}
             >
               {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Store filter pills */}
+        <div style={{
+          display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 18,
+          paddingBottom: 4, scrollbarWidth: 'none', alignItems: 'center',
+        }}>
+          <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', flexShrink: 0 }}>Store:</span>
+          {STORE_FILTERS.map(store => (
+            <button
+              key={store}
+              onClick={() => setActiveStore(store)}
+              style={{
+                padding: '5px 13px', borderRadius: 16, border: activeStore === store ? 'none' : '1px solid #e2e8f0',
+                cursor: 'pointer', fontWeight: 700, fontSize: 11.5,
+                whiteSpace: 'nowrap', flexShrink: 0, transition: 'all 0.15s',
+                background: activeStore === store ? (STORE_COLOR[store] || '#0f172a') : '#fff',
+                color: activeStore === store ? '#fff' : '#475569',
+              }}
+            >
+              {store}
             </button>
           ))}
         </div>

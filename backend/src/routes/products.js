@@ -150,8 +150,8 @@ router.get('/:id/compare/:otherId', validateProductId, async (req, res, next) =>
 
     ok(res, {
       warning: !sameCategory ? 'Products are in different categories — direct comparison may be misleading.' : null,
-      productA: { id: prodA.id, title: prodA.title, currentPrice: priceA, stats: statsA, authenticity: authA },
-      productB: { id: prodB.id, title: prodB.title, currentPrice: priceB, stats: statsB, authenticity: authB },
+      productA: { id: prodA.id, title: prodA.title, store: prodA.store, imageUrl: prodA.imageUrl, url: prodA.url, currentPrice: priceA, stats: statsA, authenticity: authA },
+      productB: { id: prodB.id, title: prodB.title, store: prodB.store, imageUrl: prodB.imageUrl, url: prodB.url, currentPrice: priceB, stats: statsB, authenticity: authB },
       betterValueId: authA.score >= authB.score ? prodA.id : prodB.id
     });
   } catch (err) { next(err); }
