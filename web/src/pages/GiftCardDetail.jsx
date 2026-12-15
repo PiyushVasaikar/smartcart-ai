@@ -198,7 +198,7 @@ function AmountPanel({ brand, onContinue }) {
         Continue
       </button>
       <div style={{ textAlign: 'center', fontSize: 11, color: '#94a3b8' }}>
-        Need help? <a href="#" style={{ color: '#4f46e5' }}>Contact our support team</a>
+        Need help? <a href="mailto:support@smartcart.ai?subject=SmartCart%20AI%20Gift%20Card%20Support" style={{ color: '#4f46e5' }}>Contact our support team</a>
       </div>
       <div style={{
         display: 'flex', justifyContent: 'center', gap: 20,

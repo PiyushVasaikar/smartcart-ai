@@ -214,7 +214,7 @@ export default function Grocery() {
           {CATEGORIES.map(cat => (
             <div
               key={cat.name}
-              onClick={() => { setSearchInput(cat.name); setSelectedCategory(cat.name); handleSearch(); }}
+              onClick={() => { setSearchInput(cat.name); setSelectedCategory(cat.name); setQuery(cat.name); }}
               style={{
                 background: '#fff', borderRadius: 12,
                 border: `1.5px solid ${selectedCategory === cat.name ? '#16a34a' : '#e2e8f0'}`,

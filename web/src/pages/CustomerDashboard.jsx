@@ -989,9 +989,9 @@ Support: support@smartcart.ai
               </thead>
               <tbody>
                 {[
-                  { name: 'Samsung 55" Crystal 4K UHD TV', store: 'Amazon India', price: '₹42,752', diff: 'Save ₹3,248 vs Flipkart', img: '/products/tv-sg55.jpg' },
-                  { name: 'Sony PlayStation 5 Disc Edition', store: 'Flipkart', price: '₹49,033', diff: 'Save ₹957 vs Amazon', img: '/products/gm-ps5.png' },
-                  { name: 'Daikin 1.5T 5★ Split AC', store: 'Amazon India', price: '₹41,490', diff: 'Save ₹2,100 vs Croma', img: '/products/ac-dkn.jpg' },
+                  { name: 'Samsung 55" Crystal 4K UHD TV', store: 'Amazon India', price: '₹42,752', diff: 'Save ₹3,248 vs Flipkart', img: '/products/tv-sg55.jpg', url: 'https://www.amazon.in/s?k=Samsung+55+inch+4K+Smart+TV' },
+                  { name: 'Sony PlayStation 5 Disc Edition', store: 'Flipkart', price: '₹49,033', diff: 'Save ₹957 vs Amazon', img: '/products/gm-ps5.png', url: 'https://www.flipkart.com/search?q=PlayStation+5' },
+                  { name: 'Daikin 1.5T 5★ Split AC', store: 'Amazon India', price: '₹41,490', diff: 'Save ₹2,100 vs Croma', img: '/products/ac-dkn.jpg', url: 'https://www.amazon.in/s?k=Daikin+1.5+ton+Inverter+AC' },
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -1002,12 +1002,18 @@ Support: support@smartcart.ai
                     <td style={{ padding: '14px 18px', fontWeight: 800, color: '#0f172a' }}>{row.price}</td>
                     <td style={{ padding: '14px 18px', color: '#16a34a', fontWeight: 600 }}>{row.diff}</td>
                     <td style={{ padding: '14px 18px', textAlign: 'right' }}>
-                      <button style={{
-                        background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 6,
-                        padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer'
-                      }}>
+                      <a
+                        href={row.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-block', textDecoration: 'none', color: '#0f172a',
+                          background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 6,
+                          padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer'
+                        }}
+                      >
                         Buy at Lowest →
-                      </button>
+                      </a>
                     </td>
                   </tr>
                 ))}
