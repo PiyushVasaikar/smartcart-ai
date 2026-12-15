@@ -1,13 +1,39 @@
 # 🛒 SmartCart AI — Intelligent Shopping Companion
 
-> **A full-stack, portfolio-quality project: Chrome Extension (MV3) + REST API Backend + React Dashboard**
+> **A full-stack, portfolio-quality project: Chrome Extension (MV3) + REST API Backend + React Dashboard + Streamlit Preview Wrapper**
 
-![CI Status](https://img.shields.io/badge/Tests-52%20Passed-10B981)
+![CI Status](https://img.shields.io/badge/Tests-59%20Passed-10B981)
 ![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-v24-339933?logo=node.js)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![Streamlit](https://img.shields.io/badge/Streamlit-Embedded%20UI-FF4B4B?logo=streamlit&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Prisma%20ORM-003B57?logo=sqlite)
 ![Privacy First](https://img.shields.io/badge/Privacy-First%20Architecture-6366F1)
+
+---
+
+## 📸 Screenshots
+
+### Live Deals & Gift Cards Marketplace
+| Live Deals (`Amazon`, `Flipkart`, `Croma`, `Tata CLiQ`, `Myntra`, `AJIO`) | Gift Cards & Vouchers Marketplace |
+|---|---|
+| ![Live Deals](docs/screenshots/live-deals.png) | ![Gift Cards](docs/screenshots/gift-cards.png) |
+
+### Price Intelligence, Comparison & Chrome Extension
+| Side-by-Side Price Comparison | 90-Day Price History Analytics |
+|---|---|
+| ![Price Comparison](docs/screenshots/price-comparison.png) | ![Price History Analytics](docs/screenshots/price-history-analytics.png) |
+
+| Chrome Extension In-Page Coupons Overlay | Operations Backend Suite (Admin Dashboard) |
+|---|---|
+| ![Chrome Extension Coupons Overlay](docs/screenshots/extension-coupons-overlay.png) | ![Operations Backend Suite](docs/screenshots/admin-operations-suite.png) |
+
+<details>
+<summary>View Private Vault Auth Modal</summary>
+
+![Private Vault Sign In](docs/screenshots/auth-private-vault.png)
+
+</details>
 
 ---
 
@@ -55,7 +81,7 @@ smartcart-ai/
 1. Open Chrome → `chrome://extensions/`
 2. Enable **Developer mode** (top-right toggle)
 3. Click **Load unpacked**
-4. Select `D:\smartcart-ai\extension`
+4. Select `D:\projects\smartcart-ai\extension`
 5. Pin the extension and click it — the popup opens instantly with demo data
 
 > The extension works fully offline with realistic sample products (Sony WH-1000XM5, iPhone 15 with fake spike detection, etc.)
@@ -65,7 +91,7 @@ smartcart-ai/
 ### 2️⃣ Backend REST API
 
 ```powershell
-cd D:\smartcart-ai\backend
+cd D:\projects\smartcart-ai\backend
 
 # Install dependencies (first time only)
 npm.cmd install
@@ -91,22 +117,28 @@ http://localhost:3001/api/stats
 
 ---
 
-### 3️⃣ Web Dashboard
+### 3️⃣ Web Dashboard & Streamlit App
 
 ```powershell
-cd D:\smartcart-ai\web
+cd D:\projects\smartcart-ai\web
 
 # Install dependencies (first time only)
 npm.cmd install
 npm.cmd install-scripts approve esbuild
 
-# Start dev server (backend must be running)
+# Build or start dev server (backend must be running)
 node node_modules/vite/bin/vite.js
 ```
 
-Dashboard opens at **http://localhost:5173**
+Dashboard opens at **http://localhost:5173**, or launch the full-bleed **Streamlit** wrapper (which builds/serves the app and starts the local API):
 
-> API calls are automatically proxied from the dashboard to the backend via Vite's proxy config.
+```powershell
+cd D:\projects\smartcart-ai
+pip install -r requirements.txt
+python -m streamlit run streamlit_app.py --server.port 8502
+```
+
+> API calls are automatically routed to the backend via Vite's proxy config or Streamlit's embedded runtime config.
 
 ---
 
@@ -114,22 +146,21 @@ Dashboard opens at **http://localhost:5173**
 
 ```
 Extension Tests:     26 passed / 0 failed
-Backend Tests:       26 passed / 0 failed (14 unit + 12 HTTP integration)
+Backend Tests:       33 passed / 0 failed
 ──────────────────────────────────────────
-Total:               52 passed / 0 failed
+Total:               59 passed / 0 failed
 ```
 
 ### Run all tests:
 
 ```powershell
 # Extension tests (no server needed)
-cd D:\smartcart-ai
+cd D:\projects\smartcart-ai
 node --test tests/*.test.js
 
-# Backend unit + integration tests (start server first)
-cd D:\smartcart-ai\backend
-node src/server.js         # in one terminal
-node --test tests/*.test.js  # in another terminal
+# Backend unit + integration tests
+cd D:\projects\smartcart-ai\backend
+node --test tests/*.test.js
 ```
 
 ---
