@@ -65,19 +65,44 @@ const CATALOG = [
   // KITCHEN
   { id:'kt-philips',cat:'kitchen',     name:'Philips HD9252 Air Fryer 1400W 6.2L',  base:5995,   mrp:11995,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Philips+Air+Fryer+6.2L',             img:'/products/kt-philips.jpg', hot:true  },
   { id:'kt-ipot',   cat:'kitchen',     name:'Instant Pot Duo 7-in-1 6L Pressure',   base:8499,   mrp:14999,  store:'Tata CLiQ',        storeUrl:'https://www.tatacliq.com/search/?searchCategory=all&text=Instant+Pot+Duo', img:'/products/kt-ipot.jpg', hot:false },
+  { id:'kt-nesp',   cat:'kitchen',     name:'Nespresso Essenza Mini Coffee Maker',  base:14999,  mrp:19999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Nespresso+Essenza+Mini',             img:'/products/kt-nesp.jpg',    hot:false },
+
+  // NEW SMARTPHONES
+  { id:'sm-ip16',   cat:'smartphones', name:'Apple iPhone 16 128GB Ultramarine',    base:72900,  mrp:79900,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Apple+iPhone+16+128GB+Ultramarine', img:'/products/sm-ip16.jpg', hot:true },
+  { id:'sm-op12r',  cat:'smartphones', name:'OnePlus 12R 5G 256GB Cool Blue',       base:37999,  mrp:45999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=OnePlus+12R+5G+256GB',               img:'/products/sm-op12r.jpg',   hot:false },
+  { id:'sm-np2a',   cat:'smartphones', name:'Nothing Phone (2a) 5G 256GB White',    base:21999,  mrp:27999,  store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Nothing+Phone+2a+256GB',       img:'/products/sm-np2a.jpg',    hot:true  },
+
+  // TABLETS & SMART HOME
+  { id:'tb-ipad10', cat:'tablets',     name:'Apple iPad 10th Gen 64GB Blue',        base:32900,  mrp:39900,  store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=Apple%20iPad%2010th%20Gen%3Arelevance', img:'/products/tb-ipad10.jpg', hot:true },
+  { id:'tb-s9fe',   cat:'tablets',     name:'Samsung Galaxy Tab S9 FE 128GB',       base:34999,  mrp:44999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Samsung+Galaxy+Tab+S9+FE',           img:'/products/tb-s9fe.jpg',    hot:false },
+  { id:'sp-echo',   cat:'tablets',     name:'Amazon Echo Dot 5th Gen Smart Speaker',base:4499,   mrp:5499,   store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Amazon+Echo+Dot+5th+Gen',            img:'/products/sp-echo.jpg',    hot:true  },
+
+  // NEW HEADPHONES & LAPTOPS & GAMING
+  { id:'hp-xm4',    cat:'headphones',  name:'Sony WF-1000XM5 Wireless Earbuds',     base:19990,  mrp:24990,  store:'Reliance Digital', storeUrl:'https://www.reliancedigital.in/search?q=Sony+WF-1000XM5',       img:'/products/hp-xm4.jpg',     hot:true  },
+  { id:'hp-msh',    cat:'headphones',  name:'Marshall Major IV Wireless Headphones',base:11999,  mrp:14999,  store:'Tata CLiQ',        storeUrl:'https://www.tatacliq.com/search/?searchCategory=all&text=Marshall+Major+IV', img:'/products/hp-msh.jpg', hot:false },
+  { id:'lp-mba3',   cat:'laptops',     name:'Apple MacBook Air M3 13-inch Midnight',base:99900,  mrp:114900, store:'Croma',            storeUrl:'https://www.croma.com/searchB?q=MacBook%20Air%20M3%3Arelevance', img:'/products/lp-mba3.jpg',   hot:true  },
+  { id:'gm-nswo',   cat:'gaming',      name:'Nintendo Switch OLED White Console',   base:29999,  mrp:34999,  store:'Amazon',           storeUrl:'https://www.amazon.in/s?k=Nintendo+Switch+OLED',               img:'/products/gm-nswo.jpg',    hot:true  },
+  { id:'gm-ds5',    cat:'gaming',      name:'Sony DualSense PS5 Wireless Controller',base:5490,  mrp:6390,   store:'Flipkart',         storeUrl:'https://www.flipkart.com/search?q=Sony+DualSense+PS5+Controller', img:'/products/gm-ds5.jpg',    hot:false },
+
+  // FASHION & SNEAKERS
+  { id:'fa-nike',   cat:'fashion',     name:'Nike Air Force 1 \'07 White Sneakers', base:7495,   mrp:9695,   store:'Myntra',           storeUrl:'https://www.myntra.com/nike-air-force-1',                      img:'/products/fa-nike.jpg',    hot:true  },
+  { id:'fa-puma',   cat:'fashion',     name:'Puma RS-X Efekt Running Shoes',        base:6499,   mrp:10999,  store:'AJIO',             storeUrl:'https://www.ajio.com/search/?text=Puma%20RS-X',                img:'/products/fa-puma.jpg',    hot:false },
+  { id:'fa-rayban', cat:'fashion',     name:'Ray-Ban Aviator Classic Sunglasses',   base:7290,   mrp:9890,   store:'Myntra',           storeUrl:'https://www.myntra.com/ray-ban-aviator',                       img:'/products/fa-rayban.jpg',  hot:true  },
 ];
 
 // Section metadata (theme + label per category)
 const SECTION_META = {
-  smartphones:  { label:'Smartphones',         bg:'#eef2ff', badge:'#4f46e5' },
-  headphones:   { label:'Headphones',          bg:'#e0f2fe', badge:'#0369a1' },
-  laptops:      { label:'Laptops & Computers', bg:'#f3e8ff', badge:'#7e22ce' },
-  smartwatches: { label:'Smart Watches',       bg:'#fdf4ff', badge:'#a21caf' },
-  'smart-tvs':  { label:'Smart TVs',           bg:'#ecfdf5', badge:'#065f46' },
-  ac:           { label:'Air Conditioners',    bg:'#eff6ff', badge:'#1d4ed8' },
-  gaming:       { label:'Gaming',              bg:'#020617', badge:'#22d3ee' },
-  cameras:      { label:'Cameras',             bg:'#fff7ed', badge:'#c2410c' },
-  kitchen:      { label:'Kitchen Appliances',  bg:'#fdf2f8', badge:'#be185d' },
+  smartphones:  { label:'Smartphones',           bg:'#eef2ff', badge:'#4f46e5' },
+  headphones:   { label:'Headphones & Audio',    bg:'#e0f2fe', badge:'#0369a1' },
+  laptops:      { label:'Laptops & Computers',   bg:'#f3e8ff', badge:'#7e22ce' },
+  tablets:      { label:'Tablets & Smart Home',  bg:'#f0fdfa', badge:'#0f766e' },
+  smartwatches: { label:'Smart Watches',         bg:'#fdf4ff', badge:'#a21caf' },
+  'smart-tvs':  { label:'Smart TVs',             bg:'#ecfdf5', badge:'#065f46' },
+  ac:           { label:'Air Conditioners',      bg:'#eff6ff', badge:'#1d4ed8' },
+  gaming:       { label:'Gaming',                bg:'#020617', badge:'#22d3ee' },
+  cameras:      { label:'Cameras',               bg:'#fff7ed', badge:'#c2410c' },
+  fashion:      { label:'Fashion & Sneakers',    bg:'#fff1f2', badge:'#e11d48' },
+  kitchen:      { label:'Kitchen Appliances',    bg:'#fdf2f8', badge:'#be185d' },
 };
 
 // ── In-memory live price state ────────────────────────────────────────────────

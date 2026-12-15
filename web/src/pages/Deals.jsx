@@ -23,23 +23,26 @@ const STORE_COLOR = {
   'Reliance Digital': '#E41E26',
   'Tata CLiQ':        '#0f172a',
   Myntra:             '#FF3F6C',
+  AJIO:               '#2c4152',
 };
 
-const STORE_FILTERS = ['All Stores', 'Amazon', 'Flipkart', 'Croma', 'Reliance Digital', 'Tata CLiQ'];
+const STORE_FILTERS = ['All Stores', 'Amazon', 'Flipkart', 'Croma', 'Reliance Digital', 'Tata CLiQ', 'Myntra', 'AJIO'];
 
 const CATEGORIES = [
-  'All', 'Smartphones', 'Headphones', 'Laptops',
-  'Watches', 'Smart TVs', 'AC', 'Gaming', 'Cameras', 'Kitchen',
+  'All', 'Smartphones', 'Headphones', 'Laptops', 'Tablets',
+  'Watches', 'Smart TVs', 'AC', 'Gaming', 'Cameras', 'Fashion', 'Kitchen',
 ];
 const CAT_FILTER_MAP = {
   'Smartphones': 'smartphones',
   'Headphones':  'headphones',
   'Laptops':     'laptops',
+  'Tablets':     'tablets',
   'Watches':     'smartwatches',
   'Smart TVs':   'smart-tvs',
   'AC':          'ac',
   'Gaming':      'gaming',
   'Cameras':     'cameras',
+  'Fashion':     'fashion',
   'Kitchen':     'kitchen',
 };
 
@@ -47,11 +50,13 @@ const CAT_EMOJIS = {
   smartphones:  '📱',
   headphones:   '🎧',
   laptops:      '💻',
+  tablets:      '📱',
   smartwatches: '⌚',
   'smart-tvs':  '📺',
   ac:           '❄️',
   gaming:       '🎮',
   cameras:      '📷',
+  fashion:      '👟',
   kitchen:      '🍳',
 };
 
@@ -371,15 +376,17 @@ export default function Deals() {
   useEffect(() => {
     if (!allProducts.length) return;
     const SECTION_META = {
-      smartphones:  { label:'Smartphones',         bg:'#eef2ff', badge:'#4f46e5' },
-      headphones:   { label:'Headphones',          bg:'#e0f2fe', badge:'#0369a1' },
-      laptops:      { label:'Laptops & Computers', bg:'#f3e8ff', badge:'#7e22ce' },
-      smartwatches: { label:'Smart Watches',       bg:'#fdf4ff', badge:'#a21caf' },
-      'smart-tvs':  { label:'Smart TVs',           bg:'#ecfdf5', badge:'#065f46' },
-      ac:           { label:'Air Conditioners',    bg:'#eff6ff', badge:'#1d4ed8' },
-      gaming:       { label:'Gaming',              bg:'#020617', badge:'#22d3ee' },
-      cameras:      { label:'Cameras',             bg:'#fff7ed', badge:'#c2410c' },
-      kitchen:      { label:'Kitchen Appliances',  bg:'#fdf2f8', badge:'#be185d' },
+      smartphones:  { label:'Smartphones',           bg:'#eef2ff', badge:'#4f46e5' },
+      headphones:   { label:'Headphones & Audio',    bg:'#e0f2fe', badge:'#0369a1' },
+      laptops:      { label:'Laptops & Computers',   bg:'#f3e8ff', badge:'#7e22ce' },
+      tablets:      { label:'Tablets & Smart Home',  bg:'#f0fdfa', badge:'#0f766e' },
+      smartwatches: { label:'Smart Watches',         bg:'#fdf4ff', badge:'#a21caf' },
+      'smart-tvs':  { label:'Smart TVs',             bg:'#ecfdf5', badge:'#065f46' },
+      ac:           { label:'Air Conditioners',      bg:'#eff6ff', badge:'#1d4ed8' },
+      gaming:       { label:'Gaming',                bg:'#020617', badge:'#22d3ee' },
+      cameras:      { label:'Cameras',               bg:'#fff7ed', badge:'#c2410c' },
+      fashion:      { label:'Fashion & Sneakers',    bg:'#fff1f2', badge:'#e11d48' },
+      kitchen:      { label:'Kitchen Appliances',    bg:'#fdf2f8', badge:'#be185d' },
     };
     const filterCat = activeCategory === 'All' ? null : CAT_FILTER_MAP[activeCategory];
     const built = Object.entries(SECTION_META).map(([catId, meta]) => {

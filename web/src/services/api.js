@@ -31,25 +31,33 @@ export function apiUrl(path) {
   return `${BASE}${normalized}`;
 }
 
+const ASSET_CACHE_BUSTER = 'v=20261215b';
+
 export function assetUrl(path) {
   if (!path || typeof path !== 'string') return path;
   if (
     path.startsWith('http://') ||
     path.startsWith('https://') ||
-    path.startsWith('data:') ||
-    path.startsWith('/app/static/')
+    path.startsWith('data:')
   ) {
     return path;
   }
+  const isLocalAsset = path.startsWith('/logos/') || path.startsWith('/products/');
+  let resolved = path;
   if (
     typeof window !== 'undefined' &&
     window.__SMARTCART_STREAMLIT__ &&
     window.__SMARTCART_ASSET_BASE__ &&
-    (path.startsWith('/logos/') || path.startsWith('/products/'))
+    isLocalAsset &&
+    !path.startsWith('/app/static/')
   ) {
-    return `${window.__SMARTCART_ASSET_BASE__.replace(/\/+$/, '')}${path}`;
+    resolved = `${window.__SMARTCART_ASSET_BASE__.replace(/\/+$/, '')}${path}`;
   }
-  return path;
+  if ((isLocalAsset || resolved.includes('/app/static/')) && !resolved.includes('v=')) {
+    const sep = resolved.includes('?') ? '&' : '?';
+    resolved = `${resolved}${sep}${ASSET_CACHE_BUSTER}`;
+  }
+  return resolved;
 }
 
 async function request(path, options = {}) {
