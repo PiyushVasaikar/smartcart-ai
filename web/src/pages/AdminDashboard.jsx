@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { api, apiUrl } from '../services/api.js';
+import { api, apiUrl, assetUrl } from '../services/api.js';
 
 const CATEGORY_OPTIONS = [
   { id: 'popular', label: 'Popular & Multi-Brand' },
@@ -1140,9 +1140,9 @@ export default function AdminDashboard() {
                         <td style={{ padding: '12px 18px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <img
-                              src={deal.img || '/products/sm-s24u.jpg'}
+                              src={assetUrl(deal.img || '/products/sm-s24u.jpg')}
                               alt={deal.name}
-                              onError={e => { e.target.src = '/products/sm-s24u.jpg'; }}
+                              onError={e => { e.target.src = assetUrl('/products/sm-s24u.jpg'); }}
                               style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6, background: '#fff', padding: 2 }}
                             />
                             <div>

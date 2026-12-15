@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { GIFT_CARD_BRANDS, CATEGORIES, SECTION_LABELS } from '../services/giftCardData.js';
 import { BRAND_SVG_LOGOS } from '../services/brandLogos.jsx';
 import { BRAND_LOGO_CONFIG } from '../services/brandLogoUrls.js';
-import { apiUrl } from '../services/api.js';
+import { apiUrl, assetUrl } from '../services/api.js';
 
 // ── Smart brand logo: SVG-first for bad Clearbit brands, img for the rest ────
 function BrandLogoImage({ brand }) {
@@ -54,7 +54,7 @@ function ImgWithFallback({ brand, urls, SvgLogo }) {
       )}
       <img
         key={`${brand.id}-${idx}`}
-        src={urls[idx]}
+        src={assetUrl(urls[idx])}
         alt={brand.name}
         onLoad={() => setLoaded(true)}
         onError={handleError}

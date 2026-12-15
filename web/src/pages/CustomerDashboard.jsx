@@ -1,12 +1,22 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { api } from '../services/api.js';
+import { api, assetUrl } from '../services/api.js';
 
 export default function CustomerDashboard() {
   const { user, orders, openAuthModal, logout, upgradePlan, submitPlanPayment, refreshUser } = useAuth();
-  const [searchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'vouchers'); // 'vouchers' | 'plans' | 'alerts' | 'onelist' | 'rewards'
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState(() => tabParam || 'vouchers'); // 'vouchers' | 'plans' | 'alerts' | 'onelist' | 'rewards'
+
+  useEffect(() => {
+    if (tabParam) setActiveTab(tabParam);
+  }, [tabParam]);
+
+  const selectTab = (tabId) => {
+    setActiveTab(tabId);
+    setSearchParams({ tab: tabId }, { replace: true });
+  };
   const [copiedId, setCopiedId] = useState(null);
   const [revealedPins, setRevealedPins] = useState({});
 
@@ -300,7 +310,7 @@ Support: support@smartcart.ai
 
           {currentPlan !== 'elite' && (
             <button
-              onClick={() => setActiveTab('plans')}
+              onClick={() => selectTab('plans')}
               style={{
                 background: 'linear-gradient(135deg, #f59e0b, #d97706)',
                 color: '#fff', border: 'none', borderRadius: 12, padding: '12px 18px',
@@ -328,7 +338,7 @@ Support: support@smartcart.ai
         ].map(t => (
           <button
             key={t.id}
-            onClick={() => setActiveTab(t.id)}
+            onClick={() => selectTab(t.id)}
             style={{
               padding: '12px 18px', border: 'none', background: 'none',
               fontSize: 14, fontWeight: activeTab === t.id ? 800 : 600,
@@ -410,7 +420,7 @@ Support: support@smartcart.ai
                       border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center',
                       justifyContent: 'center', padding: 6, flexShrink: 0
                     }}>
-                      <img src={order.brandLogo} alt={order.brandName} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                      <img src={assetUrl(order.brandLogo)} alt={order.brandName} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
@@ -925,7 +935,7 @@ Support: support@smartcart.ai
                 background: '#fff', borderRadius: 16, border: '1px solid #e2e8f0',
                 padding: 18, display: 'flex', gap: 14, position: 'relative'
               }}>
-                <img src={item.img} alt={item.name} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 8 }} />
+                <img src={assetUrl(item.img)} alt={item.name} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 8 }} />
                 <div style={{ flex: 1 }}>
                   <div style={{
                     fontSize: 10, fontWeight: 800, textTransform: 'uppercase', marginBottom: 4,
@@ -985,7 +995,7 @@ Support: support@smartcart.ai
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <img src={row.img} alt={row.name} style={{ width: 36, height: 36, objectFit: 'contain' }} />
+                      <img src={assetUrl(row.img)} alt={row.name} style={{ width: 36, height: 36, objectFit: 'contain' }} />
                       <span style={{ fontWeight: 700, color: '#0f172a' }}>{row.name}</span>
                     </td>
                     <td style={{ padding: '14px 18px', color: '#4f46e5', fontWeight: 600 }}>{row.store}</td>

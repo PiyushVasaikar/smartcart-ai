@@ -10,6 +10,7 @@ import { getBrandById, BRAND_SHORT_DISPLAY } from '../services/giftCardData.js';
 import { BRAND_SVG_LOGOS } from '../services/brandLogos.jsx';
 import { BRAND_LOGO_CONFIG } from '../services/brandLogoUrls.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { assetUrl } from '../services/api.js';
 
 // ── Detail brand logo: SVG-first for bad Clearbit brands, img for the rest ───
 function DetailBrandLogo({ brand }) {
@@ -43,7 +44,7 @@ function DetailBrandLogo({ brand }) {
   return (
     <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {!loaded && <div style={{ width: 60, height: 60, borderRadius: 8, background: '#f0f0f0', animation: 'shimmer2 1.2s ease infinite' }} />}
-      <img key={urls[idx]} src={urls[idx]} alt={brand.name}
+      <img key={urls[idx]} src={assetUrl(urls[idx])} alt={brand.name}
         onLoad={() => setLoaded(true)} onError={handleError}
         style={{ maxWidth: 110, maxHeight: 72, objectFit: 'contain', opacity: loaded ? 1 : 0, transition: 'opacity 0.3s', display: 'block' }}
       />
@@ -344,7 +345,7 @@ function LoginPanel({ onBack, onLogin }) {
             background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10,
             padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10
           }}>
-            <img src="/logos/google.svg" alt="Google" style={{ width: 22, height: 22 }} />
+            <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 22, height: 22 }} />
             <div style={{ fontSize: 12, color: '#475569' }}>
               Your voucher will be securely vaulted to your Google ID
             </div>
@@ -393,7 +394,7 @@ function LoginPanel({ onBack, onLogin }) {
               justifyContent: 'center', gap: 8, marginTop: 4
             }}
           >
-            <img src="/logos/google.svg" alt="Google" style={{ width: 18, height: 18 }} />
+            <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 18, height: 18 }} />
             <span>{loading ? 'Signing in…' : 'Continue as this Google Account →'}</span>
           </button>
 
@@ -428,7 +429,7 @@ function LoginPanel({ onBack, onLogin }) {
               boxShadow: '0 1px 3px rgba(0,0,0,0.06)', transition: 'all 0.15s',
             }}
           >
-            <img src="/logos/google.svg" alt="Google" style={{ width: 20, height: 20, objectFit: 'contain' }} />
+            <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 20, height: 20, objectFit: 'contain' }} />
             <span>Continue with Google</span>
           </button>
 
@@ -703,7 +704,7 @@ function PaymentPanel({ brand, amount, userEmail, onBack, onSuccess }) {
                   flexShrink: 0
                 }}>
                   <img
-                    src={app.icon}
+                    src={assetUrl(app.icon)}
                     alt={app.name}
                     style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                   />
@@ -741,7 +742,7 @@ function PaymentPanel({ brand, amount, userEmail, onBack, onSuccess }) {
                 background: '#f8fafc', borderRadius: 6, padding: '4px 8px', border: '1px solid #e2e8f0',
                 display: 'flex', alignItems: 'center', gap: 6, height: 26, boxSizing: 'border-box'
               }}>
-                <img src={c.logo} alt={c.name} style={{ height: 14, width: 'auto', objectFit: 'contain' }} />
+                <img src={assetUrl(c.logo)} alt={c.name} style={{ height: 14, width: 'auto', objectFit: 'contain' }} />
                 <span style={{ fontSize: 10, fontWeight: 700, color: '#475569' }}>{c.name}</span>
               </div>
             ))}
@@ -777,7 +778,7 @@ function PaymentPanel({ brand, amount, userEmail, onBack, onSuccess }) {
                   background: '#f8fafc', borderRadius: 4, padding: 2, border: '1px solid #f1f5f9',
                   flexShrink: 0
                 }}>
-                  <img src={bank.logo} alt={bank.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                  <img src={assetUrl(bank.logo)} alt={bank.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                 </div>
                 <span>{bank.name}</span>
               </button>
@@ -826,7 +827,7 @@ function PaymentPanel({ brand, amount, userEmail, onBack, onSuccess }) {
                   marginBottom: 6
                 }}>
                   <img
-                    src={w.icon}
+                    src={assetUrl(w.icon)}
                     alt={w.name}
                     style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                   />

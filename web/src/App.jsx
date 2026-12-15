@@ -21,6 +21,14 @@ import CustomerDashboard from './pages/CustomerDashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import { api } from './services/api.js';
 
+function PageContainer({ children }) {
+  return (
+    <div style={{ maxWidth: 1240, width: '100%', margin: '0 auto', padding: '24px 24px 48px', boxSizing: 'border-box' }}>
+      {children}
+    </div>
+  );
+}
+
 function AppInner() {
   const [unreadAlerts, setUnreadAlerts] = useState(0);
   const location = useLocation();
@@ -43,11 +51,11 @@ function AppInner() {
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <ErrorBoundary>
           <Routes>
-            <Route path="/"               element={<Overview />} />
-            <Route path="/products"       element={<Products />} />
-            <Route path="/watchlist"      element={<Watchlist />} />
-            <Route path="/alerts"         element={<Alerts />} />
-            <Route path="/compare"        element={<Compare />} />
+            <Route path="/"               element={<PageContainer><Overview /></PageContainer>} />
+            <Route path="/products"       element={<PageContainer><Products /></PageContainer>} />
+            <Route path="/watchlist"      element={<PageContainer><Watchlist /></PageContainer>} />
+            <Route path="/alerts"         element={<PageContainer><Alerts /></PageContainer>} />
+            <Route path="/compare"        element={<PageContainer><Compare /></PageContainer>} />
             <Route path="/deals"          element={<Deals />} />
             <Route path="/flights"        element={<Flights />} />
             <Route path="/hotels"         element={<Hotels />} />

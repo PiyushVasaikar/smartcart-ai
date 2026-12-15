@@ -31,6 +31,27 @@ export function apiUrl(path) {
   return `${BASE}${normalized}`;
 }
 
+export function assetUrl(path) {
+  if (!path || typeof path !== 'string') return path;
+  if (
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('data:') ||
+    path.startsWith('/app/static/')
+  ) {
+    return path;
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.__SMARTCART_STREAMLIT__ &&
+    window.__SMARTCART_ASSET_BASE__ &&
+    (path.startsWith('/logos/') || path.startsWith('/products/'))
+  ) {
+    return `${window.__SMARTCART_ASSET_BASE__.replace(/\/+$/, '')}${path}`;
+  }
+  return path;
+}
+
 async function request(path, options = {}) {
   const url = apiUrl(path);
   const res = await fetch(url, {

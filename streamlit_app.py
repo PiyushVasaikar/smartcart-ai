@@ -127,14 +127,6 @@ def _get_public_origin() -> str:
     return ""
 
 
-def _rewrite_static_asset_paths(text: str, asset_prefix: str) -> str:
-    """Point /logos/ and /products/ to Streamlit's static mount (absolute URL when available)."""
-    for folder in ("logos", "products"):
-        for quote in ('"', "'", "`"):
-            text = text.replace(f"{quote}/{folder}/", f"{quote}{asset_prefix}/{folder}/")
-    return text
-
-
 @st.cache_data(show_spinner=False)
 def load_inlined_app(cache_key: float, api_base: str, asset_prefix: str) -> str:
     index_path = DIST_DIR / "index.html"
@@ -164,6 +156,7 @@ def load_inlined_app(cache_key: float, api_base: str, asset_prefix: str) -> str:
         "<script>"
         "window.__SMARTCART_STREAMLIT__=true;"
         f"window.__SMARTCART_API_BASE__={json.dumps(api_base)};"
+        f"window.__SMARTCART_ASSET_BASE__={json.dumps(asset_prefix)};"
         "</script>"
     )
 
@@ -172,7 +165,6 @@ def load_inlined_app(cache_key: float, api_base: str, asset_prefix: str) -> str:
         js_file = DIST_DIR / src
         if js_file.exists():
             js_code = js_file.read_text(encoding="utf-8").replace("</script>", "<\\/script>")
-            js_code = _rewrite_static_asset_paths(js_code, asset_prefix)
             return f'{bootstrap}<script type="module">{js_code}</script>'
         return match.group(0)
 

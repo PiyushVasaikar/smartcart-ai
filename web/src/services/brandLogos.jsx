@@ -4,11 +4,12 @@
  */
 
 import React from 'react';
+import { assetUrl } from './api.js';
 
 const LogoImg = ({ src, alt, maxH = 68, maxW = 145 }) => (
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
     <img
-      src={src}
+      src={assetUrl(src)}
       alt={alt}
       style={{
         maxHeight: maxH,

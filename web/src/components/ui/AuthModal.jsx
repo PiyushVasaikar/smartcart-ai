@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { assetUrl } from '../../services/api.js';
 
 export default function AuthModal() {
   const {
@@ -192,7 +193,7 @@ export default function AuthModal() {
                   background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12,
                   padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 12
                 }}>
-                  <img src="/logos/google.svg" alt="Google" style={{ width: 28, height: 28 }} />
+                  <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 28, height: 28 }} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b' }}>Google Identity Service</div>
                     <div style={{ fontSize: 11, color: '#64748b' }}>smartcart.ai will access your profile & email</div>
@@ -252,7 +253,7 @@ export default function AuthModal() {
                     boxShadow: '0 4px 12px rgba(26, 115, 232, 0.3)'
                   }}
                 >
-                  <img src="/logos/google.svg" alt="Google" style={{ width: 18, height: 18 }} />
+                  <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 18, height: 18 }} />
                   <span>{loading ? 'Authenticating…' : 'Continue as this Google Account →'}</span>
                 </button>
 
@@ -284,7 +285,7 @@ export default function AuthModal() {
                   transition: 'all 0.15s ease', boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
                 }}
               >
-                <img src="/logos/google.svg" alt="Google" style={{ width: 18, height: 18 }} />
+                <img src={assetUrl('/logos/google.svg')} alt="Google" style={{ width: 18, height: 18 }} />
                 <span>Continue with Google</span>
               </button>
 

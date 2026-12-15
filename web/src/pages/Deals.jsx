@@ -5,7 +5,8 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { apiUrl } from '../services/api.js';
+import { useNavigate } from 'react-router-dom';
+import { apiUrl, assetUrl } from '../services/api.js';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function fmt(n) {
@@ -111,11 +112,16 @@ function LiveTicker({ products }) {
 }
 
 // ── Product Card ──────────────────────────────────────────────────────────────
-function ProductCard({ product, flashKey }) {
+function ProductCard({ product, flashKey, onSelect }) {
   const [imgErr, setImgErr] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [flashClass, setFlashClass] = useState('');
   const prevFlash = useRef(null);
+
+  // Reset imgErr if product.img changes
+  useEffect(() => {
+    setImgErr(false);
+  }, [product.img]);
 
   // Trigger flash animation when price changes
   useEffect(() => {
@@ -136,6 +142,7 @@ function ProductCard({ product, flashKey }) {
   return (
     <div
       className={flashClass}
+      onClick={() => onSelect && onSelect(product)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -185,7 +192,7 @@ function ProductCard({ product, flashKey }) {
       }}>
         {!imgErr ? (
           <img
-            src={product.img}
+            src={assetUrl(product.img)}
             alt={product.name}
             loading="eager"
             onError={() => setImgErr(true)}
@@ -272,7 +279,7 @@ function ProductCard({ product, flashKey }) {
 }
 
 // ── Section ───────────────────────────────────────────────────────────────────
-function Section({ section, flashKeys }) {
+function Section({ section, flashKeys, onSelectProduct, onViewCategory, isSingleCategory }) {
   const isDark = section.bg === '#020617';
   return (
     <div style={{
@@ -293,19 +300,29 @@ function Section({ section, flashKeys }) {
           {section.label}
         </span>
         <div style={{ flex: 1, height: 1, background: isDark ? '#1e293b' : '#e8e4f8' }} />
-        <a href={section.products[0]?.storeUrl || '#'} target="_blank" rel="noopener noreferrer"
-          style={{ fontSize: 12, color: section.badge, textDecoration: 'none', fontWeight: 700, flexShrink: 0 }}>
-          View All →
-        </a>
+        <button
+          type="button"
+          onClick={() => onViewCategory(section.id)}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            fontSize: 12, color: section.badge, fontWeight: 700, flexShrink: 0,
+          }}
+        >
+          {isSingleCategory ? '← All Categories' : 'View All →'}
+        </button>
       </div>
 
-      {/* Products horizontal scroll */}
-      <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'thin' }}>
+      {/* Products horizontal scroll or grid when expanded */}
+      <div style={isSingleCategory
+        ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }
+        : { display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'thin' }}
+      >
         {section.products.map(p => (
           <ProductCard
             key={p.id}
             product={p}
             flashKey={flashKeys[p.id] || 0}
+            onSelect={onSelectProduct}
           />
         ))}
       </div>
@@ -322,7 +339,9 @@ export default function Deals() {
   const [lastUpdate,  setLastUpdate]  = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [updateCount, setUpdateCount] = useState(0);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const esRef = useRef(null);
+  const navigate = useNavigate();
 
   // Merge new product data and compute flash keys for changed items
   const applyUpdate = useCallback((products) => {
@@ -558,8 +577,97 @@ export default function Deals() {
         {sections.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {sections.map(s => (
-              <Section key={s.id} section={s} flashKeys={flashKeys} />
+              <Section
+                key={s.id}
+                section={s}
+                flashKeys={flashKeys}
+                isSingleCategory={activeCategory !== 'All'}
+                onSelectProduct={setSelectedProduct}
+                onViewCategory={(catId) => {
+                  const found = Object.entries(CAT_FILTER_MAP).find(([, v]) => v === catId)?.[0] || 'All';
+                  setActiveCategory(prev => prev === found ? 'All' : found);
+                }}
+              />
             ))}
+          </div>
+        )}
+
+        {/* Quick-View Product Modal */}
+        {selectedProduct && (
+          <div
+            onClick={() => setSelectedProduct(null)}
+            style={{
+              position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.55)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              zIndex: 3000, padding: 16,
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: '#fff', borderRadius: 16, maxWidth: 440, width: '100%',
+                padding: 22, boxShadow: '0 24px 60px rgba(0,0,0,0.25)',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
+                <span style={{
+                  background: STORE_COLOR[selectedProduct.store] || '#4f46e5',
+                  color: '#fff', fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 6,
+                }}>
+                  {selectedProduct.store}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProduct(null)}
+                  style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#64748b' }}
+                >
+                  ×
+                </button>
+              </div>
+              <div style={{ height: 180, background: '#f8fafc', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12, marginBottom: 14 }}>
+                <img
+                  src={assetUrl(selectedProduct.img)}
+                  alt={selectedProduct.name}
+                  style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain' }}
+                />
+              </div>
+              <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+                {selectedProduct.name}
+              </h3>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 16 }}>
+                <span style={{ fontSize: 24, fontWeight: 800, color: '#0f172a' }}>
+                  {fmt(selectedProduct.currentPrice)}
+                </span>
+                <span style={{ fontSize: 14, color: '#94a3b8', textDecoration: 'line-through' }}>
+                  {fmt(selectedProduct.mrp)}
+                </span>
+                <span style={{ background: '#dcfce7', color: '#15803d', fontSize: 12, fontWeight: 800, padding: '2px 8px', borderRadius: 6 }}>
+                  {pct(selectedProduct.currentPrice, selectedProduct.mrp)}% OFF
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <a
+                  href={selectedProduct.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  style={{ flex: 1, justifyContent: 'center' }}
+                >
+                  Open on {selectedProduct.store} →
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const q = selectedProduct.name.split(' ').slice(0, 3).join(' ');
+                    setSelectedProduct(null);
+                    navigate(`/products?q=${encodeURIComponent(q)}`);
+                  }}
+                  className="btn btn-secondary"
+                >
+                  Track &amp; Analyze
+                </button>
+              </div>
+            </div>
           </div>
         )}
 

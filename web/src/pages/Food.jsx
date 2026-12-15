@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { assetUrl } from '../services/api.js';
 
 const FOOD_APPS = [
   { name: 'Swiggy', logo: '/logos/swiggy.png', color: '#FC8019', text: '#fff', getUrl: q => `https://www.swiggy.com/search?query=${encodeURIComponent(q)}` },
@@ -55,7 +56,7 @@ function CartResults({ query }) {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     margin: '0 auto 6px', padding: 3, boxSizing: 'border-box'
                   }}>
-                    <img src={app.logo} alt={app.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                    <img src={assetUrl(app.logo)} alt={app.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                   </div>
                   <div style={{ fontSize: 10, fontWeight: 600, color: '#374151', marginBottom: 4 }}>{app.name}</div>
                   <div style={{
@@ -175,7 +176,7 @@ export default function Food() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center'
                   }}
                 >
-                  <img src={app.logo} alt={app.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                  <img src={assetUrl(app.logo)} alt={app.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                 </button>
               ))}
             </div>

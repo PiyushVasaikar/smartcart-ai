@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { api } from '../services/api.js';
 import { formatMoney } from '../services/utils.js';
-import { LoadingState, ErrorBanner, VerdictBlock, AuthMeter } from '../components/ui/Shared.jsx';
+import { LoadingState, ErrorBanner, AuthMeter } from '../components/ui/Shared.jsx';
 import PriceHistoryChart from '../components/charts/PriceHistoryChart.jsx';
 
 export default function Compare() {
@@ -14,16 +14,8 @@ export default function Compare() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    api.getProducts({ limit: 50 }).then(d => {
-      const prods = d.products || [];
-      setProducts(prods);
-      if (prods.length >= 2) { setIdA(prods[0].id); setIdB(prods[1].id); }
-    });
-  }, []);
-
-  const handleCompare = async () => {
-    if (!idA || !idB || idA === idB) {
+  const runCompare = useCallback(async (a, b) => {
+    if (!a || !b || a === b) {
       setError('Please select two different products to compare.');
       return;
     }
@@ -31,31 +23,50 @@ export default function Compare() {
     setLoading(true);
     try {
       const [compRes, histA, histB] = await Promise.all([
-        api.compareProducts(idA, idB),
-        api.getPriceHistory(idA, 90),
-        api.getPriceHistory(idB, 90)
+        api.compareProducts(a, b),
+        api.getPriceHistory(a, 90),
+        api.getPriceHistory(b, 90)
       ]);
       setResult(compRes);
       setHistoryA(histA?.history || []);
       setHistoryB(histB?.history || []);
-    } catch (e) { setError(e.message); }
-    finally { setLoading(false); }
-  };
+    } catch (e) {
+      setError(e.message || 'Failed to compare products.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    api.getProducts({ limit: 50 })
+      .then((d) => {
+        const prods = d.products || [];
+        setProducts(prods);
+        if (prods.length >= 2) {
+          setIdA(prods[0].id);
+          setIdB(prods[1].id);
+          runCompare(prods[0].id, prods[1].id);
+        }
+      })
+      .catch((e) => setError(e.message || 'Failed to load products.'));
+  }, [runCompare]);
+
+  const handleCompare = () => runCompare(idA, idB);
 
   return (
     <div>
       {/* Selection Controls */}
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-title" style={{ marginBottom: 14 }}>⚖️ Compare Two Products</div>
-        <div className="form-row">
-          <div style={{ flex: 1 }}>
+        <div className="form-row" style={{ flexWrap: 'wrap' }}>
+          <div style={{ flex: '1 1 240px', minWidth: 0 }}>
             <label className="form-label">Product A</label>
             <select className="form-control" value={idA} onChange={e => setIdA(e.target.value)} style={{ width: '100%' }}>
               <option value="">Select product A</option>
               {products.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
             </select>
           </div>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: '1 1 240px', minWidth: 0 }}>
             <label className="form-label">Product B</label>
             <select className="form-control" value={idB} onChange={e => setIdB(e.target.value)} style={{ width: '100%' }}>
               <option value="">Select product B</option>
@@ -70,7 +81,7 @@ export default function Compare() {
         </div>
         {error && <ErrorBanner message={error} />}
         {result?.warning && (
-          <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, padding: '10px 14px', fontSize: 12, color: '#92400e' }}>
+          <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, padding: '10px 14px', fontSize: 12, color: '#92400e', marginTop: 8 }}>
             ⚠️ {result.warning}
           </div>
         )}
@@ -90,7 +101,7 @@ export default function Compare() {
             (Deal Score: {Math.max(result.productA.authenticity.score, result.productB.authenticity.score)}/100)
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {[
               { side: result.productA, history: historyA, label: 'A' },
               { side: result.productB, history: historyB, label: 'B' }
