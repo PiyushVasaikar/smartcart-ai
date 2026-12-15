@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="sc-popup">
+
+    <!-- ── Left Panel (main content) ── -->
+    <div class="sc-main-panel" id="main-panel">
+
+      <!-- Top mini header bar -->
+      <div class="sc-topbar">
+        <div class="sc-brand">
+          <div class="sc-brand-icon">S</div>
+          <span class="sc-brand-name">SmartCart<span class="sc-ai-badge">AI</span></span>
+        </div>
+        <div class="sc-topbar-right">
+          <select id="product-switcher" class="sc-demo-select">
+            <option value="demo-sony-wh1000xm5">🎧 Sony WH-1000XM5</option>
+            <option value="demo-iphone-15-128gb">📱 iPhone 15 128GB</option>
+            <option value="demo-oneplus-nord-ce3">⚡ OnePlus Nord CE3</option>
+            <option value="demo-kindle-paperwhite">📖 Kindle Paperwhite</option>
+          </select>
+          <button id="btn-open-settings" class="sc-icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Active tab content panes -->
+      <div class="sc-content-area" id="content-area">
+
+        <!-- ── PANE: Price History (default) ── -->
+        <div class="sc-pane active" id="pane-price-history">
+          <!-- Source banner -->
+          <div class="sc-source-banner" id="data-source-banner">
+            <span class="sc-dot"></span>
+            <span id="source-banner-text">Sample Demonstration Dataset</span>
+            <span class="sc-src-badge" id="source-store-tag">Amazon India</span>
+          </div>
+
+          <!-- Product mini card -->
+          <div class="sc-product-card">
+            <img id="product-thumb" src="assets/icon48.png" alt="Product" class="sc-product-img">
+            <div class="sc-product-info">
+              <div id="product-title" class="sc-product-name">Loading product details...</div>
+              <div class="sc-price-row">
+                <span id="current-price" class="sc-cur-price">₹0</span>
+                <span id="list-price" class="sc-mrp">₹0</span>
+                <span id="advertised-discount" class="sc-disc-pill">0% OFF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deals strip -->
+          <div class="sc-deals-header">
+            <span class="sc-fire">🔥</span>
+            <span class="sc-deals-label">DEALS</span>
+            <span class="sc-deals-sub" id="deals-sub-text">Up to 19% less than usual</span>
+            <a href="#" class="sc-see-more">See more ›</a>
+          </div>
+          <div class="sc-deals-strip" id="deals-strip">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Price comparison status -->
+          <div class="sc-compare-row" id="compare-row">
+            <span class="sc-green-dot">●</span>
+            <span id="compare-status-text">0.51% lower than average price</span>
+            <label class="sc-toggle-wrap">
+              Show Best Offers
+              <div class="sc-toggle" id="best-offers-toggle">
+                <div class="sc-toggle-thumb"></div>
+              </div>
+            </label>
+            <a href="#" class="sc-view-link">View on SmartCart ↗</a>
+          </div>
+
+          <!-- Price History chart area -->
+          <div class="sc-chart-section">
+            <div class="sc-chart-topbar">
+              <span class="sc-chart-title">Price history</span>
+              <div class="sc-chart-tabs">
+                <button class="sc-chart-tab active" data-range="1M">1M</button>
+                <button class="sc-chart-tab" data-range="3M">3M</button>
+                <button class="sc-chart-tab" data-range="6M">6M</button>
+                <button class="sc-chart-tab" data-range="all">All</button>
+              </div>
+            </div>
+            <div id="price-chart-container" class="sc-chart-wrapper">
+              <!-- Chart SVG injected by chart.js -->
+            </div>
+            <div class="sc-chart-legend">
+              <span class="sc-legend-dot sc-dot-price"></span> Price
+              <span class="sc-legend-dot sc-dot-offer"></span> Price with Best Offers
+            </div>
+          </div>
+
+          <!-- Price history stats cards -->
+          <div class="sc-stats-row" id="sc-stats-row">
+            <div class="sc-stat-box">
+              <div class="sc-stat-label">Highest Price ↑</div>
+              <div class="sc-stat-val" id="stat-high-price">₹0</div>
+            </div>
+            <div class="sc-stat-box">
+              <div class="sc-stat-label">Average Price ↓</div>
+              <div class="sc-stat-val" id="stat-avg-price">₹0</div>
+            </div>
+            <div class="sc-stat-box sc-stat-green">
+              <div class="sc-stat-label">Lowest Price ↓</div>
+              <div class="sc-stat-val" id="stat-low-price">₹0</div>
+            </div>
+            <div class="sc-stat-box sc-stat-yellow">
+              <div class="sc-stat-label">GIF 2025 Price ⓘ</div>
+              <div class="sc-stat-val" id="stat-gif-price">₹0</div>
+            </div>
+          </div>
+
+          <!-- AI Verdict (collapsible) -->
+          <div id="verdict-card" class="sc-verdict verdict-wait">
+            <div class="sc-verdict-header">
+              <span class="sc-verdict-prefix">AI Recommendation:</span>
+              <span id="verdict-badge" class="sc-verdict-badge">WAIT</span>
+              <span id="verdict-confidence" class="sc-conf-tag">High Confidence</span>
+            </div>
+            <p id="verdict-summary" class="sc-verdict-summary">Analyzing historical baseline...</p>
+            <div id="verdict-reasons" class="sc-reasons"></div>
+          </div>
+        </div>
+
+        <!-- ── PANE: Price Alerts ── -->
+        <div class="sc-pane" id="pane-price-alerts">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">🔔</span>
+            <span class="sc-pane-title">Price Alerts</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+
+          <div class="sc-card">
+            <div class="sc-card-title">Target Price &amp; Alert</div>
+            <div class="sc-target-row">
+              <span class="sc-rupee">₹</span>
+              <input type="number" id="input-target-price" placeholder="Enter target price" class="sc-target-input" min="1" step="100">
+              <button id="btn-save-watchlist" class="sc-btn-primary">
+                <span id="btn-save-watchlist-text">Set Alert</span>
+              </button>
+            </div>
+            <div class="sc-preset-chips">
+              <button class="sc-preset" data-percent="5">-5%</button>
+              <button class="sc-preset" data-percent="10">-10%</button>
+              <button class="sc-preset" data-percent="15">-15%</button>
+              <button class="sc-preset" id="preset-min-price">Window Low</button>
+            </div>
+            <div class="sc-urgency-row">
+              <span class="sc-label-sm">My Timeline:</span>
+              <div class="sc-urgency-btns">
+                <button class="sc-urg" data-urgency="immediate">Need Now</button>
+                <button class="sc-urg active" data-urgency="moderate">2 Weeks</button>
+                <button class="sc-urg" data-urgency="flexible">Flexible</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authenticity meter -->
+          <div class="sc-card">
+            <div class="sc-card-header-row">
+              <div class="sc-card-title">🛡️ Deal Authenticity</div>
+              <span id="auth-label" class="sc-auth-tag label-genuine">Genuine Deal</span>
+            </div>
+            <div class="sc-meter-wrap">
+              <div class="sc-meter-bar">
+                <div id="auth-meter-fill" class="sc-meter-fill" style="width:85%"></div>
+              </div>
+              <div class="sc-meter-meta">
+                <span>Score: <strong id="auth-score-num">85</strong>/100</span>
+                <span id="auth-baseline-text">Baseline: ₹29,990</span>
+              </div>
+            </div>
+            <p id="auth-explanation" class="sc-auth-text">Price is at the lowest observed point in the 60-day window.</p>
+          </div>
+
+          <!-- Watchlist -->
+          <div class="sc-card">
+            <div class="sc-card-title">📋 Watchlist (<span id="watchlist-count">0</span>)</div>
+            <div id="watchlist-empty" class="sc-empty-state">
+              <div>🔔</div>
+              <div>No products tracked yet</div>
+              <div class="sc-empty-sub">Set a target price above to get alerts</div>
+            </div>
+            <div id="watchlist-items" class="sc-watchlist-list"></div>
+          </div>
+        </div>
+
+        <!-- ── PANE: Coupons ── -->
+        <div class="sc-pane" id="pane-coupons">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">🏷️</span>
+            <span class="sc-pane-title">Coupons</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+
+          <div class="sc-users-banner">
+            🏷️ <strong>12.6K users</strong> used coupons today
+          </div>
+
+          <div style="padding: 10px 12px 4px; font-size: 13px; font-weight: 700; color: #0f172a;">
+            Find the best coupons for extra savings
+          </div>
+          <div style="padding: 2px 12px 12px; font-size: 11px; color: #64748b; line-height: 1.4;">
+            Try our instant auto-apply coupons at checkout on your favourite e-commerce platform.
+          </div>
+
+          <div class="sc-coupon-list" id="coupon-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- ── PANE: Spend Lens ── -->
+        <div class="sc-pane" id="pane-spend-lens">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">🔲</span>
+            <span class="sc-pane-title">Spend Lens</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+
+          <div class="sc-spend-boxes">
+            <div class="sc-spend-box sc-spend-inactive">📦</div>
+            <div class="sc-spend-box sc-spend-active">📦</div>
+            <div class="sc-spend-box sc-spend-inactive">📦</div>
+          </div>
+
+          <div style="text-align:center; padding: 16px 20px 8px;">
+            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Not Logged into Amazon...?</div>
+            <div style="font-size: 11px; color: #64748b; margin-bottom: 16px;">Reload the page if already logged in.</div>
+            <button class="sc-login-amazon-btn">Login into Amazon</button>
+          </div>
+
+          <div class="sc-users-banner" style="margin: 0 12px 12px;">
+            💰 <strong>996.7K users</strong> calculated their spend in last 30 days
+          </div>
+
+          <div class="sc-price-graph-promo">
+            <div class="sc-pgp-icon">📈</div>
+            <div>
+              <div style="font-size: 10px; color: #4f46e5; font-weight: 600;">SmartCart AI · Price history</div>
+              <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin: 2px 0;">Is this really a deal?</div>
+              <div style="font-size: 11px; color: #64748b;">See every price this product has had</div>
+              <a href="#" onclick="document.querySelector('[data-tab=price-history]').click(); return false;"
+                 style="display:inline-block; margin-top:8px; background:#4f46e5; color:#fff; font-size:11px; font-weight:700; padding:6px 14px; border-radius:20px; text-decoration:none;">
+                View price graph →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PANE: Recent Views ── -->
+        <div class="sc-pane" id="pane-recent">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">👁️</span>
+            <span class="sc-pane-title">Recent Views</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+          <div id="recent-views-list" class="sc-recent-list">
+            <div class="sc-empty-state">
+              <div>👁️</div>
+              <div>No recently viewed products</div>
+              <div class="sc-empty-sub">Browse Amazon or Flipkart products to see history here</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PANE: Onelist ── -->
+        <div class="sc-pane" id="pane-onelist">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">💜</span>
+            <span class="sc-pane-title">Onelist</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+          <div id="onelist-items" class="sc-watchlist-list">
+            <div class="sc-empty-state">
+              <div>💜</div>
+              <div>Your Onelist is empty</div>
+              <div class="sc-empty-sub">Save products to your Onelist from any product page</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PANE: My Vouchers ── -->
+        <div class="sc-pane" id="pane-vouchers">
+          <div class="sc-pane-header">
+            <span class="sc-pane-icon">🎟️</span>
+            <span class="sc-pane-title">My Vouchers</span>
+            <a href="#" class="sc-pane-arrow">→</a>
+          </div>
+          <div class="sc-users-banner">🎁 Gift cards &amp; vouchers you've purchased</div>
+          <div id="voucher-list" class="sc-coupon-list">
+            <div class="sc-empty-state" style="margin: 16px;">
+              <div>🎟️</div>
+              <div>No vouchers yet</div>
+              <div class="sc-empty-sub">Purchase gift cards from the SmartCart AI web dashboard</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /sc-content-area -->
+    </div><!-- /sc-main-panel -->
+
+    <!-- ── Right Sidebar (icon tabs) ── -->
+    <nav class="sc-sidebar-nav">
+      <button class="sc-nav-btn active" data-tab="price-history" title="Price History">
+        <div class="sc-nav-icon">📈</div>
+        <div class="sc-nav-label">Price<br>History</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="price-alerts" title="Price Alerts">
+        <div class="sc-nav-icon">🔔</div>
+        <div class="sc-nav-label">Price<br>Alerts</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="coupons" title="Coupons">
+        <div class="sc-nav-icon">🏷️</div>
+        <div class="sc-nav-label">Coupons</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="spend-lens" title="Spend Lens">
+        <div class="sc-nav-icon">🔲</div>
+        <div class="sc-nav-label">Spend<br>Lens</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="recent" title="Recent Views">
+        <div class="sc-nav-icon">👁️</div>
+        <div class="sc-nav-label">Recent<br>Views</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="onelist" title="Onelist">
+        <div class="sc-nav-icon">💜</div>
+        <div class="sc-nav-label">Onelist</div>
+      </button>
+      <div class="sc-nav-divider"></div>
+      <button class="sc-nav-btn" data-tab="vouchers" title="My Vouchers">
+        <div class="sc-nav-icon">🎟️</div>
+        <div class="sc-nav-label">My<br>Vouchers</div>
+      </button>
+      <button class="sc-nav-btn" data-tab="whats-new" title="What's New">
+        <div class="sc-nav-icon">✨</div>
+        <div class="sc-nav-label">What's<br>New</div>
+      </button>
+      <div class="sc-nav-profile-btn" data-tab="profile" title="My Profile">
+        <div class="sc-profile-avatar">R</div>
+        <div class="sc-nav-label">My<br>Profile</div>
+      </div>
+    </nav>
+
+  </div><!-- /sc-popup -->
+
+  <!-- Toast notification -->
+  <div id="toast-notification" class="sc-toast" style="display:none;"></div>
+
+  <!-- Deal Evidence Modal -->
+  <div id="modal-report" class="sc-modal-backdrop" style="display:none;">
+    <div class="sc-modal-box">
+      <div class="sc-modal-header">
+        <h3>Deal Evidence Report</h3>
+        <button id="modal-close-btn" class="sc-icon-btn">✕</button>
+      </div>
+      <textarea id="report-text-area" class="sc-report-textarea" readonly></textarea>
+      <div class="sc-modal-footer">
+        <button id="btn-copy-report" class="sc-btn-primary sc-full">Copy Report to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

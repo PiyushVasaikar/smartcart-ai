@@ -1,0 +1,76 @@
+name: SmartCart AI — CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Extension Unit Tests ──────────────────────────────
+  extension-tests:
+    name: Extension Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run extension unit tests
+        run: node --test tests/*.test.js
+        working-directory: .
+
+  # ── Backend Tests ─────────────────────────────────────
+  backend-tests:
+    name: Backend Service Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install backend dependencies
+        run: npm install
+      - name: Generate Prisma Client
+        run: node node_modules/prisma/build/index.js generate
+      - name: Push schema to SQLite
+        run: node node_modules/prisma/build/index.js db push
+        env:
+          DATABASE_URL: file:./test.db
+      - name: Run backend tests
+        run: node --test tests/*.test.js
+        env:
+          DATABASE_URL: file:./test.db
+          NODE_ENV: test
+
+  # ── Web Build Check ───────────────────────────────────
+  web-build:
+    name: Web Dashboard Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install web dependencies
+        run: npm install
+      - name: Build dashboard
+        run: npm run build
+
+  # ── Manifest Validation ───────────────────────────────
+  manifest-check:
+    name: Extension Manifest Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate manifest.json is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8')); console.log('manifest.json OK')"

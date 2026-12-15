@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PLN-REQ-22997",
+    "userEmail": "test.flow.1794935014545@example.com",
+    "userName": "Karan Mehra",
+    "plan": "vip",
+    "billingCycle": "annual",
+    "amount": 199,
+    "paymentMethod": "UPI (Google Pay)",
+    "transactionRef": "UPI-FLOW-12345678",
+    "status": "approved",
+    "bonusCredits": 500,
+    "createdAt": "2026-11-17T17:03:34.609Z",
+    "verifiedAt": "2026-11-17T17:03:34.619Z",
+    "verifiedBy": "admin@smartcart.ai",
+    "notes": "Verified via ICICI UPI Settlement #SET-991"
+  },
+  {
+    "id": "PLN-REQ-48594",
+    "userEmail": "rahul.sharma@gmail.com",
+    "userName": "Rahul Sharma",
+    "plan": "elite",
+    "billingCycle": "annual",
+    "amount": 499,
+    "paymentMethod": "UPI (PhonePe)",
+    "transactionRef": "UPI-TEST-99887766",
+    "status": "approved",
+    "bonusCredits": 1500,
+    "createdAt": "2026-11-17T16:55:47.279Z",
+    "verifiedAt": "2026-11-17T16:55:47.284Z",
+    "verifiedBy": "admin@smartcart.ai",
+    "notes": "Payment verified via payment gateway/bank settlement. Plan activated."
+  },
+  {
+    "id": "PLN-REQ-101",
+    "userEmail": "rahul.sharma@gmail.com",
+    "userName": "Rahul Sharma",
+    "plan": "vip",
+    "billingCycle": "annual",
+    "amount": 199,
+    "paymentMethod": "UPI (Google Pay)",
+    "transactionRef": "UPI-928410294810",
+    "status": "approved",
+    "bonusCredits": 500,
+    "createdAt": "2026-11-15T16:55:34.892Z",
+    "verifiedAt": "2026-11-16T16:55:34.893Z",
+    "verifiedBy": "admin@smartcart.ai",
+    "notes": "Verified via ICICI UPI Settlement"
+  }
+]

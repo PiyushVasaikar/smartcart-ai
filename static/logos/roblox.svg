@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80">
+  <defs>
+    <filter id="robloxShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Official Tilted Roblox Cube Icon -->
+  <g transform="translate(18, 16)" filter="url(#robloxShadow)">
+    <g transform="rotate(-15, 24, 24)">
+      <!-- Outer Cube -->
+      <rect x="0" y="0" width="48" height="48" rx="6" fill="#0f172a"/>
+      <!-- Inner Square Hole -->
+      <rect x="16" y="16" width="16" height="16" rx="2" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- ROBLOX Official Typography -->
+  <g transform="translate(80, 52)">
+    <text font-family="'Arial Black', 'Impact', 'Trebuchet MS', sans-serif" font-size="34" font-weight="900" fill="#0f172a" letter-spacing="1">
+      ROBLOX
+    </text>
+    <g transform="translate(142, -18)">
+      <rect width="44" height="18" rx="5" fill="#0284c7"/>
+      <text x="22" y="13" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">ROBUX</text>
+    </g>
+  </g>
+</svg>

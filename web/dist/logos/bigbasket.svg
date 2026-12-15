@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80">
+  <defs>
+    <linearGradient id="bbGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8bc34a"/>
+      <stop offset="100%" stop-color="#689f38"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  
+  <!-- Icon squircle -->
+  <g transform="translate(8, 10)" filter="url(#shadow)">
+    <rect width="60" height="60" rx="16" fill="url(#bbGreen)"/>
+    <!-- Leaf accent -->
+    <path d="M 44 14 C 44 22 36 24 36 24 C 36 16 44 14 44 14 Z" fill="#4caf50"/>
+    <!-- bb text -->
+    <text x="30" y="44" font-family="'Century Gothic', 'Tw Cen MT', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="900" fill="#d32f2f" text-anchor="middle" letter-spacing="-2">bb</text>
+  </g>
+
+  <!-- bigbasket wordmark -->
+  <g transform="translate(80, 52)">
+    <text font-family="'Century Gothic', 'Tw Cen MT', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" fill="#212121" letter-spacing="-0.8">
+      <tspan fill="#d32f2f">b</tspan><tspan fill="#212121">ig</tspan><tspan fill="#d32f2f">b</tspan><tspan fill="#212121">asket</tspan>
+    </text>
+    <!-- Tata byline -->
+    <text x="2" y="16" font-family="'Inter', Arial, sans-serif" font-size="9" font-weight="700" fill="#757575" letter-spacing="1.5">A TATA ENTERPRISE</text>
+  </g>
+</svg>

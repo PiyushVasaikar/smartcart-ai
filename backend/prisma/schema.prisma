@@ -1,0 +1,80 @@
+// SmartCart AI — Prisma Schema (SQLite for local development)
+// Run: npx prisma db push   (apply schema)
+// Run: npx prisma studio    (browse data in browser GUI)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Core Product Record ───────────────────────────────────────────────────
+model Product {
+  id              String   @id @default(cuid())
+  externalId      String   @unique        // ASIN, PID, or other store-specific identifier
+  title           String
+  store           String
+  storeDomain     String
+  url             String
+  category        String?
+  brand           String?
+  modelNumber     String?
+  imageUrl        String?
+  currencyCode    String   @default("INR")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  priceHistory    PriceObservation[]
+  watchlistItems  WatchlistItem[]
+
+  @@index([externalId])
+  @@index([store])
+}
+
+// ─── Price Observations (one record per price check) ──────────────────────
+model PriceObservation {
+  id              String   @id @default(cuid())
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  price           Float
+  listPrice       Float?
+  source          String   @default("sample")  // "live", "cached", "sample", "manual"
+  checkedAt       DateTime @default(now())
+
+  @@index([productId, checkedAt])
+}
+
+// ─── User Watchlist ────────────────────────────────────────────────────────
+model WatchlistItem {
+  id              String   @id @default(cuid())
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  targetPrice     Float?
+  addedAt         DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  isActive        Boolean  @default(true)
+
+  alerts          Alert[]
+
+  @@unique([productId])   // one watchlist entry per product for now
+  @@index([productId])
+}
+
+// ─── Price-Drop Alerts ─────────────────────────────────────────────────────
+model Alert {
+  id              String   @id @default(cuid())
+  watchlistItemId String
+  watchlistItem   WatchlistItem @relation(fields: [watchlistItemId], references: [id], onDelete: Cascade)
+  type            String        // "TARGET_REACHED" | "PRICE_DROP" | "SPIKE_DETECTED"
+  message         String
+  triggeredPrice  Float
+  targetPrice     Float?
+  isRead          Boolean  @default(false)
+  triggeredAt     DateTime @default(now())
+
+  @@index([watchlistItemId])
+  @@index([triggeredAt])
+}

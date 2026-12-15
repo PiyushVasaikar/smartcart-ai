@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 70" width="260" height="70">
+  <defs>
+    <filter id="fcShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#ef3959" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- fc rounded badge -->
+  <g transform="translate(6, 11)" filter="url(#fcShadow)">
+    <rect width="48" height="48" rx="14" fill="#ef3959"/>
+    <!-- Cute smile / baby curl accent -->
+    <text x="24" y="34" font-family="'Century Gothic', 'Tw Cen MT', 'Nunito', 'Arial Rounded MT Bold', sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-1">fc</text>
+  </g>
+
+  <!-- firstcry.com typography -->
+  <g transform="translate(66, 46)">
+    <text font-family="'Century Gothic', 'Tw Cen MT', 'Nunito', 'Arial Rounded MT Bold', sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5">
+      <tspan fill="#ef3959">first</tspan><tspan fill="#00a3e0">cry</tspan>
+    </text>
+    <text x="134" y="-12" font-family="'Century Gothic', 'Inter', sans-serif" font-size="12" font-weight="800" fill="#f59e0b">.com</text>
+    <!-- Tagline -->
+    <text x="2" y="14" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#94a3b8" letter-spacing="1">ASIA'S LARGEST BABY & KIDS STORE</text>
+  </g>
+</svg>

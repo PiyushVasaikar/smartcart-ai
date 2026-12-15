@@ -1,0 +1,21 @@
+{
+  "name": "smartcart-ai",
+  "version": "1.0.0",
+  "description": "SmartCart AI - Intelligent Shopping Companion Chrome Extension",
+  "type": "module",
+  "main": "extension/popup.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "icons": "node create-icons.js"
+  },
+  "keywords": [
+    "chrome-extension",
+    "shopping-assistant",
+    "price-tracker",
+    "deal-detector",
+    "manifest-v3",
+    "e-commerce"
+  ],
+  "author": "SmartCart AI Team",
+  "license": "MIT"
+}

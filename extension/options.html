@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart AI - Settings &amp; Privacy</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-container">
+    <header class="settings-header">
+      <div class="brand">
+        <img src="assets/icon48.png" alt="SmartCart AI Logo" class="brand-logo">
+        <div>
+          <h1>SmartCart AI Settings</h1>
+          <p>Preferences, Smart Budget Guard, and Privacy Controls</p>
+        </div>
+      </div>
+      <a href="https://github.com" target="_blank" class="github-link">Documentation &amp; Source</a>
+    </header>
+
+    <main class="settings-grid">
+      <!-- General Preferences -->
+      <section class="settings-card">
+        <h2>Shopping &amp; Currency Preferences</h2>
+        
+        <div class="form-group">
+          <label for="currency-select">Default Currency</label>
+          <select id="currency-select" class="form-control">
+            <option value="INR">Indian Rupee (₹ INR)</option>
+            <option value="USD">US Dollar ($ USD)</option>
+            <option value="EUR">Euro (€ EUR)</option>
+          </select>
+          <small>Prices on Indian e-commerce sites default to INR (₹).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="budget-input">Monthly Shopping Budget (₹)</label>
+          <input type="number" id="budget-input" class="form-control" min="0" step="1000" placeholder="e.g. 25000">
+          <small>Used by the Smart Budget Guard and Shopping Regret Reducer.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="urgency-select">Default Purchase Timeline</label>
+          <select id="urgency-select" class="form-control">
+            <option value="immediate">Immediate (Need it now)</option>
+            <option value="moderate" selected>Moderate (Within 2-3 weeks)</option>
+            <option value="flexible">Flexible (Wait for deep sales)</option>
+          </select>
+          <small>Tailors Buy vs Wait recommendation sensitivity.</small>
+        </div>
+      </section>
+
+      <!-- Alert & Notification Settings -->
+      <section class="settings-card">
+        <h2>Price-Drop Alerts &amp; Automation</h2>
+
+        <div class="form-group-toggle">
+          <div>
+            <strong>Desktop Notifications</strong>
+            <p>Notify me whenever a watchlisted product hits or drops below my target price.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-notifications" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group-toggle">
+          <div>
+            <strong>In-Page SmartCart Badge</strong>
+            <p>Show floating price intelligence pill when browsing Amazon or Flipkart.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-badge" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="freq-select">Background Price Check Interval</label>
+          <select id="freq-select" class="form-control">
+            <option value="1">Every 1 Hour (Active check)</option>
+            <option value="6">Every 6 Hours</option>
+            <option value="12" selected>Every 12 Hours (Recommended)</option>
+            <option value="24">Once Daily</option>
+          </select>
+          <small>Runs in the background service worker using minimal CPU and battery.</small>
+        </div>
+      </section>
+
+      <!-- Privacy & Data Controls -->
+      <section class="settings-card danger-zone">
+        <h2>Privacy, Transparency &amp; Data Control</h2>
+        
+        <div class="privacy-callout">
+          <h4>Privacy-First Architecture</h4>
+          <p>SmartCart AI operates entirely on your local browser. We never collect payment credentials, checkout passwords, address details, or unrelated browsing history.</p>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-export-json" class="btn btn-secondary">
+            Export Watchlist (JSON)
+          </button>
+          <button id="btn-clear-all" class="btn btn-danger">
+            Clear All Stored Data &amp; Watchlist
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="settings-footer">
+      <button id="btn-save-settings" class="btn btn-primary">Save All Preferences</button>
+      <span id="save-status" class="save-status"></span>
+    </footer>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
